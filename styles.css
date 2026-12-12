@@ -438,6 +438,7 @@ body.intro-active { overflow:hidden; }
   .intro-greeting { font-size:clamp(58px,16vw,94px); }
 }
 @media (prefers-reduced-motion:reduce) {
-  .intro-greeting { opacity:1; transform:none; filter:none; }
+  .intro-greeting:first-child { opacity:1; transform:none; filter:none; }
+  .intro-greeting:not(:first-child) { display:none; }
   .intro-loader.is-leaving { transition-duration:.01ms; }
 }

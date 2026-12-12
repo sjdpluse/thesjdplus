@@ -46,4 +46,4 @@ The repository root is a static site. It can be deployed with Cloudflare Pages (
 - Update links and contact details in `index.html`.
 - Replace the portrait files in `assets/` and `media/` while keeping the current filenames, or update the `<video>` poster/source paths.
 
-The hero uses the supplied silent 800 × 800 studio clip (24 fps, 6 seconds). Keep the original dimensions and visual quality when replacing it; avoid tiny thumbnail encodes.
+The hero expects the original silent 800 × 800 studio clip at `media/sajad-studio.mp4` (24 fps, 6 seconds). Keep the original dimensions and visual quality when replacing the existing thumbnail-sized web copy; the filename can remain unchanged.
