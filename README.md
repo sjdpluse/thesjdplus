@@ -46,4 +46,4 @@ The repository root is a static site. It can be deployed with Cloudflare Pages (
 - Update links and contact details in `index.html`.
 - Replace the portrait files in `assets/` and `media/` while keeping the current filenames, or update the `<video>` poster/source paths.
 
-The current portrait video is a web-optimized, silent 200 × 200 MP4 rendition of the supplied six-second studio clip. The original supplied file was 800 × 800. The delivered web rendition is silent, 8 fps, and 6 seconds long to keep the cinematic hero lightweight.
+The current portrait video is a web-optimized, silent 200 × 200 MP4 rendition of the supplied six-second studio clip. The original supplied file was 800 × 800. The delivered web rendition is silent, 24 fps, and 6 seconds long to keep the cinematic hero lightweight.
