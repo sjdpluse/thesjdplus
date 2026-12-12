@@ -29,6 +29,7 @@
   const setMenu = (open) => {
     menuToggle?.setAttribute('aria-expanded', String(open));
     mobileMenu?.setAttribute('aria-hidden', String(!open));
+    if (mobileMenu) mobileMenu.inert = !open;
     mobileMenu?.classList.toggle('is-open', open);
     body.classList.toggle('menu-open', open);
     if (lenis) open ? lenis.stop() : lenis.start();
