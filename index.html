@@ -18,12 +18,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <noscript><style>.intro-loader{display:none!important}</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
+
+  <div class="intro-loader" id="intro-loader" role="status" aria-label="Welcome to Sajad's portfolio">
+    <div class="intro-loader-top"><span>SAJAD ALI / DIGITAL PRACTICE</span><span>PORTFOLIO — 2026</span></div>
+    <div class="intro-loader-center">
+      <span class="intro-loader-label">A LITTLE HELLO BEFORE WE BEGIN</span>
+      <div class="intro-loader-words" aria-hidden="true">
+        <span class="intro-greeting">Hello.</span>
+        <span class="intro-greeting">Bonjour.</span>
+        <span class="intro-greeting">नमस्ते.</span>
+        <span class="intro-greeting">Ciao.</span>
+        <span class="intro-greeting">Olá.</span>
+        <span class="intro-greeting" lang="fa" dir="rtl">سلام.</span>
+      </div>
+      <span class="intro-loader-signoff">SAJAD MOHAMMADI · SOFTWARE ENGINEER</span>
+    </div>
+    <div class="intro-loader-bottom"><span>THINK CLEAR. BUILD WITH INTENT.</span><span>WELCOME <i></i></span></div>
+  </div>
 
   <header class="site-header" id="top">
     <a class="wordmark" href="#top" aria-label="Sajad Ali, back to top">SAJAD<span>ALI</span><i>®</i></a>
@@ -49,33 +67,30 @@
   </div>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-topline reveal-up">
+    <section class="hero hero-cinematic" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" poster="/assets/sajad-studio-poster.webp">
+          <source src="/media/sajad-studio.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-topline">
         <span>SOFTWARE ENGINEER <b>·</b> DIGITAL PRODUCT BUILDER</span>
         <span class="hero-edition">INDEPENDENT BY DESIGN <span>—</span> DIGITAL PRACTICE</span>
       </div>
-
-      <div class="hero-center">
-        <div class="portrait-wrap" data-cursor="view" aria-label="Studio portrait video of Sajad Ali">
-          <div class="portrait-glow" aria-hidden="true"></div>
-          <video class="portrait-video" autoplay muted loop playsinline preload="metadata" poster="/assets/sajad-studio-poster.webp" aria-label="Sajad Ali in a minimal studio portrait">
-            <source src="/media/sajad-studio.mp4" type="video/mp4">
-          </video>
-          <span class="portrait-index">SA / 001</span>
-          <span class="portrait-caption">A MOMENT IN THE STUDIO</span>
-        </div>
-
-        <div class="hero-heading">
+      <div class="hero-content">
+        <div class="hero-copy">
           <p class="hero-greeting reveal-up">Hello, I'm</p>
-          <h1 id="hero-title" class="hero-name" aria-label="Sajad Ali"><span class="name-line">Sajad <em>Ali.</em></span></h1>
+          <h1 id="hero-title" class="hero-name reveal-up"><span class="name-line">Sajad <em>Ali.</em></span></h1>
           <p class="hero-summary reveal-up">I design and engineer digital products, intelligent systems, and ideas worth bringing to life.</p>
+          <a class="hero-cta reveal-up" href="#work" data-cursor="link"><span>EXPLORE SELECTED WORK</span><b>↘</b></a>
         </div>
+        <div class="hero-vertical-note" aria-hidden="true">KABUL, AFGHANISTAN <span>34° 31' N / 69° 10' E</span></div>
       </div>
-
-      <div class="hero-bottomline reveal-up">
+      <div class="hero-bottomline">
         <div class="hero-location"><span class="tiny-cross">+</span><span>KABUL, AFGHANISTAN</span></div>
         <a class="scroll-cue" href="#intro" data-cursor="link"><span>SCROLL TO EXPLORE</span><i aria-hidden="true">↓</i></a>
-        <span class="hero-coordinate">34° 31' N&nbsp; 69° 10' E</span>
+        <span class="hero-coordinate">DESIGN · ENGINEERING · SYSTEMS</span>
       </div>
       <div class="hero-side-note" aria-hidden="true">THINK CLEAR. BUILD WITH INTENT.</div>
     </section>

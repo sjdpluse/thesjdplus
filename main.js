@@ -11,6 +11,56 @@
 
   if (year) year.textContent = String(new Date().getFullYear());
 
+  // One-time-per-tab multilingual intro. The page remains usable if GSAP is unavailable.
+  const introLoader = document.getElementById('intro-loader');
+  const introGreetings = introLoader ? [...introLoader.querySelectorAll('.intro-greeting')] : [];
+  const leaveIntro = () => {
+    if (!introLoader) return;
+    try { window.sessionStorage.setItem('sjdplus-intro-seen', '1'); } catch (_) {}
+    body.classList.remove('intro-active');
+    if (window.gsap && !prefersReducedMotion) {
+      window.gsap.to(introLoader, {
+        yPercent:-100, borderBottomLeftRadius:'50%', borderBottomRightRadius:'50%',
+        duration:0.95, ease:'power4.inOut', onComplete:() => introLoader.remove()
+      });
+    } else {
+      introLoader.style.transition = 'transform .8s cubic-bezier(.77,0,.18,1), border-radius .8s ease';
+      introLoader.style.transform = 'translateY(-100%)';
+      introLoader.style.borderRadius = '0 0 50% 50% / 0 0 7% 7%';
+      window.setTimeout(() => introLoader.remove(), 850);
+    }
+  };
+  const runIntro = () => {
+    if (!introLoader) return;
+    let alreadySeen = false;
+    try { alreadySeen = window.sessionStorage.getItem('sjdplus-intro-seen') === '1'; } catch (_) {}
+    if (alreadySeen) { introLoader.remove(); return; }
+    body.classList.add('intro-active');
+    if (prefersReducedMotion) { window.setTimeout(leaveIntro, 280); return; }
+    if (window.gsap && introGreetings.length) {
+      window.gsap.set(introGreetings, {yPercent:110, opacity:0, filter:'blur(12px)'});
+      const introTimeline = window.gsap.timeline({onComplete:leaveIntro});
+      introGreetings.forEach((greeting, index) => {
+        introTimeline.to(greeting, {yPercent:0, opacity:1, filter:'blur(0px)', duration:0.4, ease:'power3.out'}, index === 0 ? 0 : '+=0.04');
+        introTimeline.to(greeting, {yPercent:-112, opacity:0, filter:'blur(10px)', duration:0.28, ease:'power2.in'}, '+=0.12');
+      });
+    } else {
+      let index = 0;
+      const showNext = () => {
+        introGreetings.forEach((item, itemIndex) => {
+          item.style.opacity = itemIndex === index ? '1' : '0';
+          item.style.transform = itemIndex === index ? 'translateY(0)' : 'translateY(110%)';
+          item.style.filter = 'none';
+        });
+        index += 1;
+        if (index < introGreetings.length) window.setTimeout(showNext, 430);
+        else window.setTimeout(leaveIntro, 430);
+      };
+      if (introGreetings.length) showNext(); else leaveIntro();
+    }
+  };
+  runIntro();
+
   // Smooth scrolling: Lenis is progressive enhancement; native scrolling remains the fallback.
   let lenis = null;
   if (!prefersReducedMotion && typeof window.Lenis === 'function') {
@@ -59,7 +109,7 @@
     window.gsap.registerPlugin(window.ScrollTrigger);
     window.gsap.set('.hero .reveal-up', { y: 22, opacity: 0 });
     window.gsap.to('.hero .reveal-up', { y: 0, opacity: 1, duration: 1.05, stagger: 0.12, ease: 'power3.out', delay: 0.12 });
-    window.gsap.from('.portrait-wrap', { scale: 0.94, opacity: 0, duration: 1.25, ease: 'power3.out', delay: 0.08 });
+    window.gsap.from('.hero-media', { opacity: 0, duration: 1.15, ease: 'power2.out', delay: 0.05 });
     revealTargets.forEach((element) => {
       if (element.closest('.hero')) return;
       window.gsap.to(element, {
@@ -197,7 +247,7 @@
   });
 
   // Keep video playback lightweight and respectful of browser power-saving behaviour.
-  const heroVideo = document.querySelector('.portrait-video');
+  const heroVideo = document.querySelector('.hero-video');
   if (heroVideo) {
     heroVideo.muted = true;
     const playVideo = () => heroVideo.play().catch(() => { /* Poster remains visible if autoplay is blocked. */ });
