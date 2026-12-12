@@ -299,7 +299,7 @@ img, video, svg { display: block; max-width: 100%; }
   .hero-topline { font-size: 7px; }
   .hero-edition { display: none; }
   .hero-center { margin: 10px 0 20px; }
-  .portrait-wrap { width: clamp(190px, 56vw, 235px); margin-bottom: 28px; }
+  .portrait-wrap { width: clamp(176px, 54vw, 200px); margin-bottom: 28px; }
   .hero-name { font-size: clamp(72px, 17vw, 105px); }
   .hero-summary { max-width: 300px; margin-top: 18px; font-size: 12px; }
   .hero-bottomline { font-size: 7px; }
