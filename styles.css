@@ -55,7 +55,7 @@ img, video, svg { display: block; max-width: 100%; }
 .hero-topline b { margin: 0 7px; color: #b6b8b3; }
 .hero-edition span { padding: 0 6px; color: #b7b9b4; }
 .hero-center { display: flex; flex-direction: column; align-items: center; margin: 9px 0 25px; text-align: center; }
-.portrait-wrap { position: relative; width: clamp(176px, 21vw, 268px); aspect-ratio: 1; margin: 0 auto 27px; isolation: isolate; background: #f0f0ee; overflow: hidden; }
+.portrait-wrap { position: relative; width: clamp(176px, 21vw, 220px); aspect-ratio: 1; margin: 0 auto 27px; isolation: isolate; background: #f0f0ee; overflow: hidden; }
 .portrait-glow { position: absolute; z-index: -1; inset: -22%; background: radial-gradient(ellipse at 50% 47%, rgba(255,255,255,.94) 0%, rgba(238,238,235,.34) 42%, transparent 70%); }
 .portrait-video { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: center 47%; mix-blend-mode: multiply; }
 .portrait-index, .portrait-caption { position: absolute; z-index: 2; color: rgba(25,26,24,.6); font-size: 7px; }
