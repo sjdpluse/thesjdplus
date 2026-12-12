@@ -50,3 +50,4 @@ html{scroll-behavior:auto}body{background:#fff;color:#1c1d20}.main-wrap{overflow
 @media(max-width:460px){.portfolio-tiles .container ul{gap:0 .85em}.portfolio-tiles ul li .single-tile-wrap{padding-bottom:2.2em}.portfolio-tiles ul li a h4{font-size:1.2em}
 .portfolio-tiles ul li a .flex-col:nth-child(3) p{font-size:.78em}.about-capabilities{gap:1em}.capability-item h4{font-size:1.08em}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.portfolio-tiles ul li .tile-image::before{padding-top:85%!important}
