@@ -1,15 +1,23 @@
-# Sajad Mohammadi — Personal Portfolio
+# Sajad Ali Mohammadi — Personal Portfolio
 
-Static portfolio inspired by the Dennis Snellenberg source project supplied in `sjdpluse/res-design`.
+Multi-page portfolio built from the Dennis Snellenberg reference project supplied in `sjdpluse/res-design`
+(loader, Barba page transitions, Locomotive smooth scroll, GSAP ScrollTrigger effects, magnetic buttons, floating work cursor).
 
-- Cloudflare Pages
-- GSAP, ScrollTrigger and Locomotive Scroll
-- Build-time PNG → WebP compression with Sharp, using quality/size fallbacks inspired by the Pakat photo pipeline
-- Original studio MP4 is copied byte-for-byte, without transcoding
+## Pages
+`/` Home · `/work/` (filters + rows/columns view) · `/about/` · `/contact/` · `/contact/success/` · `/404.html`
+
+## Structure
+- `src/data.mjs` — all personal content (name, links, projects, services, credentials)
+- `src/layout.mjs` — shared partials (shell, navigation, footers, project lists)
+- `src/pages.mjs` — one template per page
+- `public/assets/js/site.js` — all interactions
+- `public/assets/css/portfolio.css` — overrides on top of the reference stylesheets
+- `scripts/build.mjs` — image optimisation (Sharp → WebP) + page generation into `dist/`
 
 ## Build
-`npm install` then `npm run build`.
+`npm install` then `npm run build`. Cloudflare Pages: build command `npm install --no-audit --no-fund && npm run build`, output directory `dist`.
 
-Cloudflare Pages settings: build command `npm install --no-audit --no-fund && npm run build`, output directory `dist`, root directory `/`.
-
-Images are downloaded from the `for me` folder in `sjdpluse/res-design` during the build and emitted as optimized WebP assets. The video is kept in its original MP4 format.
+## Contact form
+Without configuration the form opens the visitor's email app. To receive messages directly,
+create a free access key at https://web3forms.com and put it in `web3formsKey` in `src/data.mjs`
+— the form will then post to Web3Forms and redirect to `/contact/success/`.

@@ -1,53 +1,67 @@
-/* Sajad Mohammadi portfolio refinements */
-html{scroll-behavior:auto}body{background:#fff;color:#1c1d20}.main-wrap{overflow:hidden}
-.home-header{height:100vh;height:100svh;min-height:680px}.home-header .personal-image{top:0;height:100%;width:100%;background:#111;overflow:hidden}
-.home-header .personal-image .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
-.home-header .personal-image:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,13,.36),rgba(10,11,13,.16) 42%,rgba(10,11,13,.56));pointer-events:none}
-.home-header .get-height,.home-header .container{z-index:3}.home-header .nav-bar{z-index:8}.home-header .hanger p{max-width:140px}
-.home-header .big-name{bottom:13vh;z-index:3}.home-header .big-name .name-track{width:max-content;white-space:nowrap}
-.home-header .big-name h1{font-size:max(7.8em,15vw);letter-spacing:-.075em}.home-header .big-name .spacer{padding:0 4vw}
-.home-header .container{padding-bottom:15vh}.home-header .container h4{max-width:520px;text-align:right;text-shadow:0 2px 20px rgba(0,0,0,.2)}
-.hero-bottom-note{position:absolute;z-index:4;left:var(--container-padding);right:var(--container-padding);bottom:28px;display:flex;align-items:center;gap:14px;color:rgba(255,255,255,.85);font-size:.72em;letter-spacing:.08em;text-transform:uppercase}
-.hero-bottom-note span:last-child{margin-left:auto}.hero-scroll-line{width:46px;height:1px;background:rgba(255,255,255,.65)}
-.home-intro{padding-top:calc(var(--section-padding)*1.25);padding-bottom:calc(var(--section-padding)*1.25)}
-.home-intro .intro-signature{margin-top:1.5em;opacity:.55;font-size:.9em}.intro-about-btn{margin-top:2.1em}
-.work-grid .grid-sub-title{display:flex;justify-content:space-between;align-items:center}.work-grid .grid-sub-title .flex-col:nth-child(2){text-align:right}
-.work-grid .grid-sub-title h5,.credentials-section .grid-sub-title h5{opacity:.58}.work-grid .work-items li a{display:flex}.portfolio-tiles{display:none}
-.about-section{padding:calc(var(--section-padding)*1.1) 0;background:#f2f2f0}
-.about-kicker{display:flex;justify-content:space-between;padding-bottom:2em;border-bottom:1px solid rgba(28,29,32,.2);font-size:.78em;text-transform:uppercase;letter-spacing:.07em}
-.about-kicker span:last-child{opacity:.55}.about-main-row{display:flex;align-items:flex-start;gap:8%;padding-top:calc(var(--section-padding)*.7)}
-.about-photo-col{width:34%}.about-copy-col{width:58%}.about-photo-wrap{width:100%;max-width:330px;aspect-ratio:4/5;overflow:hidden;background:#ddd}
-.about-photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block}
-.about-photo-caption{margin-top:1em;font-size:.75em;opacity:.6}.about-copy-col h3{font-size:clamp(3.1em,5.6vw,6.2em);line-height:.98;letter-spacing:-.065em;margin:0 0 .5em}
-.about-copy-col p{max-width:650px;font-size:clamp(1em,1.2vw,1.2em);line-height:1.6;margin-bottom:1.2em}
-.about-contact-link{margin-top:2em}.text-link{color:inherit;text-decoration:none;font-size:.9em}.text-link span{display:inline-block;margin-left:.65em;border-bottom:1px solid currentColor;padding-bottom:.2em}
-.about-capabilities{display:grid;grid-template-columns:repeat(4,1fr);gap:2em;border-top:1px solid rgba(28,29,32,.2);margin-top:calc(var(--section-padding)*1.1);padding-top:2em}
-.capability-item span{font-size:.75em;opacity:.5}.capability-item h4{font-size:1.22em;margin:1.5em 0 .55em}.capability-item p{font-size:.9em;line-height:1.5;max-width:240px;opacity:.7}
-.credentials-section{padding:calc(var(--section-padding)*1.1) 0}.credentials-section .grid-sub-title{display:flex;justify-content:space-between;border-bottom:1px solid rgba(28,29,32,.2);padding-bottom:1.2em}
-.credentials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5em;padding-top:2em}.credential-image{aspect-ratio:1.42/1;background:#f0f0ee;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.credential-image img{width:100%;height:100%;object-fit:contain;display:block}.credential-meta{padding-top:1.1em}
-.credential-meta span{font-size:.72em;text-transform:uppercase;letter-spacing:.05em;opacity:.58}.credential-meta h4{margin:.7em 0 .4em;font-size:1.25em;line-height:1.15}
-.credential-meta p{font-size:.88em;opacity:.65;line-height:1.45}.footer .profile-picture{width:.88em;height:.88em;object-fit:cover;display:inline-block;vertical-align:middle;border-radius:50%;margin-right:.12em;background:none}
-.footer .container.medium .row:nth-child(3) .flex-col{display:flex;flex-wrap:wrap;gap:0 .8em}
-@media(max-width:1024px){.large-work-grid{display:none}.portfolio-tiles{display:block!important;padding-top:0}
-.portfolio-tiles .container{padding-left:calc(var(--container-padding)*.75);padding-right:calc(var(--container-padding)*.75)}
-.portfolio-tiles .container ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.5em;padding-top:1.5em}
-.portfolio-tiles .container ul li{display:block!important;width:auto!important;height:auto!important}
-.portfolio-tiles .container ul li .single-tile-wrap{padding:0 0 3em}.portfolio-tiles .tile-image{aspect-ratio:1.18/1;overflow:hidden}
-.portfolio-tiles ul li a .flex-col:nth-child(2){width:100%;padding-top:1.1em;padding-bottom:.3em}
-.portfolio-tiles ul li a h4{font-size:clamp(1.25em,3vw,2em);line-height:1.1}.portfolio-tiles ul li a .flex-col:nth-child(3){width:100%}
-.portfolio-tiles ul li a .flex-col:nth-child(3) p{font-size:.83em;opacity:.65}
-.portfolio-mobile-heading{display:flex;justify-content:space-between;align-items:center;padding-top:1.5em}.portfolio-mobile-heading h5{margin:0}.portfolio-mobile-heading span{font-size:.75em;opacity:.55}}
-@media(min-width:1025px){.portfolio-mobile-heading{display:none}}
-@media(max-width:720px){.home-header{min-height:720px}.home-header .personal-image .hero-video{object-position:55% center}
-.home-header .big-name{bottom:12vh}.home-header .big-name h1{font-size:max(5.5em,17vw)}.home-header .container{padding-bottom:24vh}
-.home-header .container h4{font-size:1.2em}.hero-bottom-note{bottom:20px;font-size:.65em}
-.home-intro{padding-top:calc(var(--section-padding)*.85);padding-bottom:calc(var(--section-padding)*.85)}
-.about-main-row{flex-direction:column;gap:3em}.about-photo-col,.about-copy-col{width:100%}.about-photo-wrap{max-width:260px;aspect-ratio:4/4.5}
-.about-copy-col h3{font-size:clamp(3.3em,12vw,5.3em)}.about-capabilities{grid-template-columns:repeat(2,1fr);gap:1.5em;margin-top:4em}
-.credentials-grid{grid-template-columns:1fr;gap:2.5em}.credential-image{aspect-ratio:1.5/1}.credentials-section .grid-sub-title .flex-col:nth-child(2){display:none}
-.bottom-footer{gap:2em}.bottom-footer .flex-col{width:100%}.bottom-footer .flex-col:nth-child(2){padding-left:var(--container-padding);padding-right:var(--container-padding)}}
-@media(max-width:460px){.portfolio-tiles .container ul{gap:0 .85em}.portfolio-tiles ul li .single-tile-wrap{padding-bottom:2.2em}.portfolio-tiles ul li a h4{font-size:1.2em}
-.portfolio-tiles ul li a .flex-col:nth-child(3) p{font-size:.78em}.about-capabilities{gap:1em}.capability-item h4{font-size:1.08em}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-.portfolio-tiles ul li .tile-image::before{padding-top:85%!important}
+/* Sajad Ali Mohammadi — adjustments layered on top of the reference stylesheet */
+html{scroll-behavior:auto}
+
+/* ---- hero video instead of the still portrait ---- */
+.home-header .personal-image .hero-video,
+.error-header .overlay-video .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
+.home-header .personal-image:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,13,.40),rgba(10,11,13,.20) 45%,rgba(10,11,13,.50));pointer-events:none}
+.home-header .hanger p{max-width:140px}
+
+/* ---- round profile image used as the "dot" in headlines ---- */
+.footer .profile-picture,
+.contact-header .profile-picture{object-fit:cover;border-radius:50%;display:inline-block;vertical-align:middle;background:none}
+.contact-header .row .flex-col:nth-child(1) .profile-picture{display:none}
+
+/* ---- footer contact buttons: three in a row, wrap on small screens ---- */
+.footer .container.medium .row:nth-child(3) .flex-col{flex-wrap:wrap;gap:.5em 0}
+
+/* ---- "© Portfolio of Sajad Ali Mohammadi" hover uses measured widths ---- */
+.btn-link.btn-left-top:hover .code-by{transform:translateX(calc(var(--cb-w,3.7em) * -1)) rotate(.001deg)}
+.btn-link.btn-left-top .snellenberg{transform:translateX(var(--dn-w,3.25em))}
+.btn-link.btn-left-top:hover .dennis{padding-right:var(--sn-w,2em);transform:translateX(calc(var(--cb-w,3.7em) * -1)) rotate(.001deg)}
+@media screen and (max-width:540px){
+  .btn-link.btn-left-top:hover .code-by{transform:translateX(0) rotate(.001deg)}
+  .btn-link.btn-left-top:hover .dennis{padding-right:.2em;transform:translateX(0) rotate(.001deg)}
+}
+
+/* ---- About page ---- */
+.single-about-image .overlay:nth-child(1){background:url("/assets/images/profile.webp") center 25% no-repeat;background-size:cover}
+.line-globe{padding:0;background:var(--color-white);position:relative}
+.about-services .row:nth-child(2) .flex-col{width:25%}
+@media screen and (max-width:1024px){.about-services .row:nth-child(2) .flex-col{width:50%;padding-bottom:3em}}
+@media screen and (max-width:540px){.about-services .row:nth-child(2) .flex-col{width:100%}}
+
+.credentials-section{padding:calc(var(--section-padding)*1.1) 0;background:var(--color-white)}
+.credentials-section .grid-sub-title{display:flex;justify-content:space-between;border-bottom:1px solid rgba(28,29,32,.2);padding-bottom:1.2em}
+.credentials-section .grid-sub-title h5{opacity:.58}
+.credentials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5em;padding-top:2em}
+.credential-image{aspect-ratio:1.42/1;background:#f0f0ee;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.credential-image img{width:100%;height:100%;object-fit:contain;display:block}
+.credential-meta{padding-top:1.1em}
+.credential-meta span{font-size:.72em;text-transform:uppercase;letter-spacing:.05em;opacity:.58}
+.credential-meta h4{margin:.7em 0 .4em;font-size:1.25em;line-height:1.15}
+.credential-meta p{font-size:.88em;opacity:.65;line-height:1.45}
+@media screen and (max-width:720px){
+  .credentials-grid{grid-template-columns:1fr;gap:2.5em}
+  .credentials-section .grid-sub-title .flex-col:nth-child(2){display:none}
+}
+
+/* ---- Contact form alert ---- */
+.contact-header .alert[hidden]{display:none}
+.contact-header .alert{transform:none;padding-bottom:0}
+.contact-header .alert::before{left:-2.4em}
+
+/* ---- keyboard focus that matches the design ---- */
+.btn-click:focus-visible,.form-btn:focus-visible{outline:2px solid var(--color-blue);outline-offset:3px}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important}}
+
+/* ---- Success / 404 pages ---- */
+.error-header .container{position:relative}
+.error-header h1 span{display:block}
+.error-header p{max-width:17em;text-align:left}
+#success .footer-wrap,#error .footer-wrap{overflow:visible}
+@media screen and (max-width:720px){.error-header h1 span{display:inline-flex}}
+
+/* ---- contact form alert sits under the last field ---- */
+.contact-header .form .alert{margin:1.5em 0 0 2.75em;max-width:26em}

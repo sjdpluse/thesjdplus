@@ -3,5 +3,16 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
 
-/assets/*
+# Images, media and fonts are fingerprint-free but never change in place -> cache for a year
+/assets/images/*
   Cache-Control: public, max-age=31536000, immutable
+/assets/media/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# CSS and JS keep the same file names between deploys -> always revalidate so updates reach returning visitors
+/assets/css/*
+  Cache-Control: public, max-age=0, must-revalidate
+/assets/js/*
+  Cache-Control: public, max-age=0, must-revalidate
