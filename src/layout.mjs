@@ -1,7 +1,18 @@
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { site, description, greetings, projects } from "./data.mjs";
+import { poster } from "./poster.mjs";
 import { arrow, hanger } from "./svg.mjs";
 
-export { arrow, hanger };
+export { arrow, hanger, poster };
+
+// Same file names on every deploy -> add a content hash so browsers always fetch the newest css/js
+const ver = (p) => {
+  try { return "?v=" + createHash("sha1").update(readFileSync(new URL("../public" + p, import.meta.url))).digest("hex").slice(0, 8); }
+  catch { return ""; }
+};
+const css = (n) => `<link href="/assets/css/${n}${ver("/assets/css/" + n)}" rel="stylesheet">`;
+const js = (n, attr = "") => `<script${attr} src="/assets/js/${n}${ver("/assets/js/" + n)}"></script>`;
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const pageNames = { home: "Home", work: "Work", about: "About", contact: "Contact", success: "Thanks", error: "Error" };
@@ -24,19 +35,20 @@ const socials = [
   ["GitHub", site.github],
   ["Telegram", site.telegram],
 ];
-export const socialLinks = (s = 20, t = 10) => socials.map(([l, h]) => link(h, l, { external: true, s, t })).join("");
+export const socialLinks = (s = 20, t = 10, { footer = false } = {}) =>
+  socials.filter(([l]) => !(footer && l === "GitHub")).map(([l, h]) => link(h, l, { external: true, s, t })).join("");
 
 /* ---------- loader ---------- */
-const loader = (ns) => `
+const loader = (ns, label) => `
 <div class="loading-container" aria-hidden="true"><div class="loading-screen">
 <div class="rounded-div-wrap top"><div class="rounded-div"></div></div>
-<div class="loading-words">${loadingWords(ns)}</div>
+<div class="loading-words">${loadingWords(ns, label)}</div>
 <div class="rounded-div-wrap bottom"><div class="rounded-div"></div></div>
 </div></div>`;
 
-export const loadingWords = (ns) => {
+export const loadingWords = (ns, label) => {
   const g = greetings.map((w, i) => `<h2 class="home-active${i === 0 ? " home-active-first" : ""}">${w}<div class="dot"></div></h2>`).join("");
-  return `${g}<h2 class="home-active-last">${site.first}<div class="dot"></div></h2><h2 class="active">${pageNames[ns]}<div class="dot"></div></h2>`;
+  return `${g}<h2 class="home-active-last">${site.first}<div class="dot"></div></h2><h2 class="active">${esc(label || pageNames[ns])}<div class="dot"></div></h2>`;
 };
 
 /* ---------- navigation ---------- */
@@ -72,7 +84,7 @@ export const navBar = () => `
 </ul></div>`;
 
 /* ---------- work lists ---------- */
-const projLink = (p) => (p.internal ? `href="${p.href}"` : `href="${esc(p.href)}" target="_blank" rel="noopener noreferrer"`);
+const projLink = (p) => `href="/work/${p.slug}/"`;
 
 export const floatImages = (list) => `
 <div class="mouse-pos-list-image no-select" aria-hidden="true"><div class="mouse-pos-list-image-bounce overlay"><div class="float-image-wrap">
@@ -80,6 +92,12 @@ ${list.map((p) => `<li class="mouse-pos-list-image-inner ${p.cats} visible"><div
 </div></div></div>
 <div class="mouse-pos-list-btn no-select" aria-hidden="true"></div>
 <div class="mouse-pos-list-span no-select" aria-hidden="true"><p>View</p></div>`;
+
+export const workItemsFull = (list) => `
+<ul class="work-items mouse-pos-list-image-wrap">
+${list.map((p) => `<li class="${p.cats} visible"><div class="stripe animate"></div><a ${projLink(p)} class="row"><div class="flex-col"><h4><span>${esc(p.title)}</span></h4></div><div class="flex-col animate"><p>${esc(p.role)}</p></div><div class="flex-col animate"><p>${esc(p.tag)}</p></div><div class="flex-col animate"><p>${esc(p.platform)}</p></div></a></li>`).join("")}
+<div class="stripe last animate"></div>
+</ul>`;
 
 export const workItems = (list) => `
 <ul class="work-items mouse-pos-list-image-wrap">
@@ -113,8 +131,8 @@ ${bottomFooter()}
 
 const bottomFooter = () => `
 <div class="container no-padding"><div class="row bottom-footer">
-<div class="flex-col"><div class="credits"><h5>Version</h5><p><span class="js-year">2026</span> © Edition</p></div><div class="time"><h5>Local time</h5><p><span id="timeSpan">--:-- --</span></p></div></div>
-<div class="flex-col"><div class="socials"><h5>Socials</h5><ul>${socialLinks()}</ul><div class="stripe"></div></div></div>
+<div class="flex-col"><div class="credits"><h5>Version</h5><p><span class="js-year">2026</span> © Edition</p></div><div class="time"><h5>Local time</h5><p><span class="js-time">--:-- --</span></p></div></div>
+<div class="flex-col"><div class="socials"><h5>Socials</h5><ul>${socialLinks(20, 10, { footer: true })}</ul><div class="stripe"></div></div></div>
 </div></div>`;
 
 // Compact dark footer used by the contact / success / 404 pages
@@ -124,7 +142,7 @@ export const footerContact = () => `
 </div>`;
 
 /* ---------- page shell ---------- */
-export function shell({ ns, id, title, desc = description, path, body, cursor = false, robots = "" }) {
+export function shell({ ns, id, title, desc = description, path, body, cursor = false, robots = "", label = "", navActive = "" }) {
   const url = site.url + path;
   const fullTitle = ns === "home" ? title : `${title} • ${site.name}`;
   return `<!DOCTYPE html>
@@ -139,33 +157,54 @@ export function shell({ ns, id, title, desc = description, path, body, cursor = 
 <meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${site.url}/assets/images/profile.webp"><meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary_large_image"><meta name="google" content="notranslate">${robots ? `\n<meta name="robots" content="${robots}">` : ""}
-<link rel="canonical" href="${url}"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="${url}">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="font" href="/assets/fonts/NeueMontreal-Regular.otf" type="font/otf" crossorigin>
-<link href="/assets/css/normalize.css" rel="stylesheet"><link href="/assets/css/locomotive-scroll.css" rel="stylesheet">
-<link href="/assets/css/styleguide.css" rel="stylesheet"><link href="/assets/css/components.css" rel="stylesheet">
-<link href="/assets/css/style-new.css" rel="stylesheet"><link href="/assets/css/portfolio.css" rel="stylesheet">
+${css("normalize.css")}${css("locomotive-scroll.css")}
+${css("styleguide.css")}${css("components.css")}
+${css("style-new.css")}${css("portfolio.css")}
 </head>
 <body data-barba="wrapper">
 <div class="no-scroll-overlay"></div>
-${loader(ns)}
+${loader(ns, label)}
 <main class="main" id="${id}" data-barba="container" data-barba-namespace="${ns}">
 ${cursor ? cursor : ""}
 ${hamburger()}
-${fixedNav(ns)}
+${fixedNav(navActive || ns)}
 <div class="main-wrap" data-scroll-container>
 ${body}
 </div>
 </main>
-<script src="/assets/js/vendor/jquery.min.js"></script>
-<script src="/assets/js/vendor/js.cookie.min.js"></script>
-<script src="/assets/js/vendor/gsap.min.js"></script>
-<script src="/assets/js/vendor/ScrollTrigger.min.js"></script>
-<script src="/assets/js/vendor/barba.min.js"></script>
-<script src="/assets/js/vendor/lazyload.min.js"></script>
-<script src="/assets/js/vendor/locomotive-scroll.min.js"></script>
+${js("vendor/jquery.min.js")}
+${js("vendor/js.cookie.min.js")}
+${js("vendor/gsap.min.js")}
+${js("vendor/ScrollTrigger.min.js")}
+${js("vendor/barba.min.js")}
+${js("vendor/lazyload.min.js")}
+${js("vendor/locomotive-scroll.min.js")}
 <script>window.SITE=${JSON.stringify({ timeZone: site.timeZone, email: site.email, web3formsKey: site.web3formsKey })};</script>
-<script defer src="/assets/js/site.js"></script>
+${js("site.js", " defer")}
 </body>
 </html>
 `;
 }
+
+/* ---------- project page footer: next project ---------- */
+export const footerCase = (next) => `
+<div class="footer-rounded-div" data-scroll-section><div class="rounded-div-wrap"><div class="rounded-div"></div></div></div>
+<div class="footer-wrap footer-footer-wrap footer-case-wrap theme-dark" data-scroll-section>
+<footer class="section footer" data-scroll data-scroll-speed="-4" data-scroll-position="bottom">
+<div class="container medium">
+<div class="row"><div class="flex-col">
+<a href="/work/${next.slug}/" class="next-case-btn"><p>Next project</p><h2>${esc(next.title)}</h2>
+<div class="tile-image-wrap"><div class="tile-image"><div class="overlay overlay-image lazy" style="background-position:center center;background-repeat:no-repeat;background-size:cover;" data-bg="/assets/images/projects/${next.slug}.webp"></div></div></div></a>
+</div></div>
+<div class="row"><div class="flex-col"><div class="stripe"></div></div></div>
+<div class="row"><div class="flex-col">
+${normalBtn("/work/", "All projects")}
+${normalBtn("/contact/", "Get in touch")}
+</div></div>
+</div>
+${bottomFooter()}
+</footer>
+<div class="overlay overlay-gradient"></div></div>`;

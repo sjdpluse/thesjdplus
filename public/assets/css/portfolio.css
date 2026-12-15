@@ -25,7 +25,7 @@ html{scroll-behavior:auto}
 }
 
 /* ---- About page ---- */
-.single-about-image .overlay:nth-child(1){background:url("/assets/images/profile.webp") center 25% no-repeat;background-size:cover}
+.single-about-image .overlay.about-photo:nth-child(1){background:url("/assets/images/profile.webp") center 22% no-repeat;background-size:cover}
 .line-globe{padding:0;background:var(--color-white);position:relative}
 .about-services .row:nth-child(2) .flex-col{width:25%}
 @media screen and (max-width:1024px){.about-services .row:nth-child(2) .flex-col{width:50%;padding-bottom:3em}}
@@ -65,3 +65,39 @@ html{scroll-behavior:auto}
 
 /* ---- contact form alert sits under the last field ---- */
 .contact-header .form .alert{margin:1.5em 0 0 2.75em;max-width:26em}
+
+/* ---- intro: promote layers so the slide-up stays smooth on laptops ---- */
+.once-in{will-change:transform}
+.home-header .personal-image{background-color:#8f9296}
+
+/* ---- Work page ---- */
+.small-work-grid .work-items .flex-col:nth-child(2){padding-right:1em}
+
+/* ---- Contact: service chips + details ---- */
+.contact-header .services-col{padding-bottom:1.8em}
+.contact-header .service-options{display:flex;flex-wrap:wrap;gap:.6em;padding-top:1.2em;max-width:36em}
+.service-chip{appearance:none;-webkit-appearance:none;background:transparent;color:inherit;font:inherit;font-size:.82em;line-height:1;border:1px solid rgba(255,255,255,.28);border-radius:3em;padding:.85em 1.4em;cursor:pointer;transition:background .45s cubic-bezier(.65,0,.35,1),color .45s cubic-bezier(.65,0,.35,1),border-color .45s cubic-bezier(.65,0,.35,1)}
+.service-chip:hover{border-color:#fff}
+.service-chip.active{background:#fff;color:#1c1d20;border-color:#fff}
+.service-chip:focus-visible{outline:2px solid var(--color-blue);outline-offset:3px}
+.contact-place{line-height:1.55;padding-bottom:2.4em}
+.contact-time{opacity:.5}
+
+/* ---- Project pages ---- */
+.case-intro-image .single-image::before{padding-top:var(--ratio,60%)}
+.case-intro-image .single-image .overlay-image{height:100%;top:0}
+.case-text{padding-top:calc(var(--section-padding)*.9)}
+.case-text .text-wrap p+p{margin-top:1.2em}
+.case-header{padding-bottom:calc(var(--section-padding)*.4)}
+.case-intro .links-wrap li{margin-right:.4em}
+
+/* Work page rows: Project | Role | Services | Platform */
+.small-work-grid .work-items .flex-col:nth-child(1),.small-work-grid .grid-sub-title .flex-col:nth-child(1){width:36%}
+.small-work-grid .work-items .flex-col:nth-child(2),.small-work-grid .grid-sub-title .flex-col:nth-child(2){width:25%}
+.small-work-grid .work-items .flex-col:nth-child(3),.small-work-grid .grid-sub-title .flex-col:nth-child(3){width:23%}
+.small-work-grid .work-items .flex-col:nth-child(4),.small-work-grid .grid-sub-title .flex-col:nth-child(4){width:16%}
+.small-work-grid .work-items .flex-col:nth-child(4) p{white-space:nowrap}
+.case-text .text-wrap p{padding:0;margin:0}
+.case-text .text-wrap p+p{margin-top:1.2em}
+.error-header .container p{left:auto;right:4vw;max-width:14em}
+@media screen and (max-width:720px){.error-header .container p{right:auto;max-width:none}}

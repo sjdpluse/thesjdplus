@@ -141,6 +141,20 @@
     return new Promise(function (done) { setTimeout(done, n || 2000); });
   }
 
+  // Wait (max 2.2s) for the font and the hero video, so nothing jumps while the curtain lifts
+  function mediaReady() {
+    var jobs = [];
+    if (document.fonts && document.fonts.ready) jobs.push(document.fonts.ready);
+    var v = rq(".hero-video");
+    if (v && v.readyState < 2) {
+      jobs.push(new Promise(function (done) {
+        v.addEventListener("loadeddata", done, { once: true });
+        v.addEventListener("error", done, { once: true });
+      }));
+    }
+    return Promise.race([Promise.all(jobs), delay(2200)]);
+  }
+
   function killScroll() {
     if (scroll && !scrollDead) {
       try { scroll.destroy(); } catch (e) { /* already gone */ }
@@ -192,10 +206,14 @@
           name: "default",
           once: function (data) {
             initSmoothScroll(data.next.container);
+            scroll.stop();
             initScript();
             initCookieViews();
-            if (data.next.namespace === "home") initLoaderHome();
-            else initLoader();
+            var home = data.next.namespace === "home";
+            mediaReady().then(function () {
+              if (home) initLoaderHome();
+              else { initLoader(); scroll.start(); }
+            });
           },
           leave: async function (data) {
             pageTransitionIn(data.current);
@@ -240,7 +258,11 @@
     scroll = new LocomotiveScroll({ el: scroller, smooth: !reduced });
     scrollDead = false;
 
-    scroll.on("scroll", function () { ScrollTrigger.update(); });
+    scroll.on("scroll", function (args) {
+      ScrollTrigger.update();
+      var y = args && args.scroll ? args.scroll.y : window.pageYOffset;
+      $(container).toggleClass("scrolled", y > window.innerHeight * 0.3);
+    });
 
     ScrollTrigger.scrollerProxy(scroller, {
       scrollTop: function (value) {
@@ -584,66 +606,83 @@
   }
 
   var rollResize = [];
+  var rollObservers = [];
+  var rolls = [];
   function initScrollLetters() {
     // Big name scrolls forever; reverses direction when you scroll back up
     rollResize.forEach(function (fn) { window.removeEventListener("resize", fn); });
+    rollObservers.forEach(function (o) { o.disconnect(); });
     rollResize = [];
+    rollObservers = [];
 
+    rolls = [roll(".big-name .name-wrap", { duration: 18 }), roll(".rollingText02", { duration: 10 }, true)];
+    initScrollDirection();
+  }
+
+  function initScrollDirection() {
     var direction = 1;
-    var roll1 = roll(".big-name .name-wrap", { duration: 18 });
-    var roll2 = roll(".rollingText02", { duration: 10 }, true);
-
     ScrollTrigger.create({
       trigger: scroller,
       onUpdate: function (self) {
         if (self.direction !== direction) {
           direction *= -1;
-          gsap.to([roll1, roll2], { timeScale: direction, overwrite: true });
+          gsap.to(rolls, { timeScale: direction, overwrite: true });
         }
       },
     });
+  }
 
-    function roll(targets, vars, reverse) {
-      vars = vars || {};
-      vars.ease || (vars.ease = "none");
+  // Infinite horizontal marquee: element + one clone side by side, tweened by -100%
+  function roll(targets, vars, reverse) {
+    vars = vars || {};
+    vars.ease || (vars.ease = "none");
 
-      var tl = gsap.timeline({
-        repeat: -1,
-        onReverseComplete: function () { this.totalTime(this.rawTime() + this.duration() * 10); },
-      });
-      var elements = gsap.utils.toArray(targets).filter(function (el) { return root && root.contains(el); });
-      var clones = elements.map(function (el) {
-        var clone = el.cloneNode(true);
-        clone.setAttribute("aria-hidden", "true");
-        el.parentNode.appendChild(clone);
-        return clone;
-      });
-      var positionClones = function () {
-        elements.forEach(function (el, i) {
-          gsap.set(clones[i], {
-            position: "absolute",
-            overwrite: false,
-            top: el.offsetTop,
-            left: el.offsetLeft + (reverse ? -el.offsetWidth : el.offsetWidth),
-          });
-        });
-      };
-      positionClones();
+    var tl = gsap.timeline({
+      repeat: -1,
+      onReverseComplete: function () { if (this.duration()) this.totalTime(this.rawTime() + this.duration() * 10); },
+    });
+    var elements = gsap.utils.toArray(targets).filter(function (el) { return root && root.contains(el); });
+    if (!elements.length) return tl; // nothing to roll on this page
+    var clones = elements.map(function (el) {
+      var clone = el.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      el.parentNode.appendChild(clone);
+      return clone;
+    });
+    var positionClones = function () {
       elements.forEach(function (el, i) {
-        tl.to([el, clones[i]], Object.assign({ xPercent: reverse ? 100 : -100 }, vars), 0);
+        gsap.set(clones[i], {
+          position: "absolute",
+          overwrite: false,
+          top: el.offsetTop,
+          left: el.offsetLeft + (reverse ? -el.offsetWidth : el.offsetWidth),
+        });
       });
+    };
+    positionClones();
+    elements.forEach(function (el, i) {
+      tl.to([el, clones[i]], Object.assign({ xPercent: reverse ? 100 : -100 }, vars), 0);
+    });
 
-      var onResize = function () {
-        var time = tl.totalTime();
-        tl.totalTime(0);
-        positionClones();
-        tl.totalTime(time);
-      };
-      window.addEventListener("resize", onResize);
-      rollResize.push(onResize);
-
-      return tl;
+    // Re-measure whenever the real width can change: window resize, the web font arriving, page load.
+    // (Measuring before the font loaded is what makes the clone overlap the name and hides the "—".)
+    var onResize = function () {
+      var time = tl.totalTime();
+      tl.totalTime(0);
+      positionClones();
+      tl.totalTime(time);
+    };
+    window.addEventListener("resize", onResize);
+    rollResize.push(onResize);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(onResize);
+    window.addEventListener("load", onResize, { once: true });
+    if ("ResizeObserver" in window) {
+      var ro = new ResizeObserver(onResize);
+      elements.forEach(function (el) { ro.observe(el); });
+      rollObservers.push(ro);
     }
+
+    return tl;
   }
 
   // Splits .span-lines text into masked words (© T.RICKS technique, as in the reference)
@@ -671,6 +710,13 @@
     var form = rq("#contact-form");
     if (!form) return;
 
+    // service chips (multi-select)
+    $r(".service-chip").on("click", function () {
+      var on = !$(this).hasClass("active");
+      $(this).toggleClass("active", on).attr("aria-pressed", on ? "true" : "false");
+      $(this).closest(".form-col").toggleClass("not-empty", $r(".service-chip.active").length > 0);
+    });
+
     var box = rq("#form-alert");
     function note(msg, ok) {
       box.hidden = false;
@@ -685,6 +731,7 @@
       new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
 
       if (d.website) return; // honeypot
+      d.services = $r(".service-chip.active").map(function () { return $(this).data("value"); }).get().join(", ");
       if (!d.name || !/^\S+@\S+\.\S+$/.test(d.email) || d.message.length < 3) {
         note("Please add your name, a valid email and a short message.");
         return;
@@ -697,7 +744,8 @@
           body: JSON.stringify({
             access_key: SITE.web3formsKey,
             subject: "New portfolio message from " + d.name,
-            name: d.name, email: d.email, message: d.message,
+            name: d.name, email: d.email, organization: d.organization || "-",
+            services: d.services || "-", message: d.message,
           }),
         })
           .then(function (r) { return r.json(); })
@@ -714,7 +762,11 @@
       window.location.href =
         "mailto:" + SITE.email +
         "?subject=" + encodeURIComponent("Portfolio message from " + d.name) +
-        "&body=" + encodeURIComponent(d.message + "\n\n— " + d.name + " (" + d.email + ")");
+        "&body=" + encodeURIComponent(
+          d.message + "\n\n— " + d.name + " (" + d.email + ")" +
+          (d.organization ? "\nOrganisation: " + d.organization : "") +
+          (d.services ? "\nLooking for: " + d.services : "")
+        );
     });
   }
 
@@ -722,15 +774,18 @@
 
   var clockTimer = null;
   function initTimeZone() {
-    var span = rq("#timeSpan");
+    var spans = rqa(".js-time");
     clearInterval(clockTimer);
-    if (!span) return;
+    if (!spans.length) return;
 
     var fmt = new Intl.DateTimeFormat("en-US", {
       timeZone: SITE.timeZone || "Asia/Kabul",
       hour: "2-digit", minute: "2-digit", hour12: true,
     });
-    var tick = function () { span.textContent = fmt.format(new Date()) + " AFT"; };
+    var tick = function () {
+      var t = fmt.format(new Date()) + " AFT";
+      spans.forEach(function (el) { el.textContent = t; });
+    };
     tick();
     clockTimer = setInterval(tick, 1000);
   }
@@ -765,9 +820,9 @@
     });
   }
 
-  function initPlayVideoInview() {
+  function initPlayVideoInview(scrollTriggerOnly) {
     // only play videos while they're on screen
-    rqa("video[autoplay]").forEach(function (video) {
+    if (!scrollTriggerOnly) rqa("video[autoplay]").forEach(function (video) {
       if (!("IntersectionObserver" in window)) return;
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
@@ -781,13 +836,14 @@
     gsap.utils.toArray(".playpauze").forEach(function (div) {
       if (!root || !root.contains(div)) return;
       var video = div.querySelector("video");
+      var play = function () { var p = video.play(); if (p && p.catch) p.catch(function () {}); };
       ScrollTrigger.create({
         scroller: scroller,
         trigger: video,
         start: "0% 120%",
         end: "100% -20%",
-        onEnter: function () { video.play(); },
-        onEnterBack: function () { video.play(); },
+        onEnter: play,
+        onEnterBack: play,
         onLeave: function () { video.pause(); },
         onLeaveBack: function () { video.pause(); },
       });
@@ -796,7 +852,32 @@
 
   /* ---------- scrub / reveal animations ---------- */
 
+  var desktopState = true;
+  var bpBound = false;
+  function isDesktop() { return window.innerWidth > 720; }
+
+  // Crossing the 720px breakpoint (rotating a tablet, resizing a window) rebuilds the scroll effects
+  function rebuildTriggers() {
+    ScrollTrigger.getAll().forEach(function (t) { t.kill(true); });
+    initScrolltriggerNav();
+    initScrollDirection();
+    initScrolltriggerAnimations();
+    initPlayVideoInview(true);
+    ScrollTrigger.refresh();
+  }
+
   function initScrolltriggerAnimations() {
+    if (!bpBound) {
+      bpBound = true;
+      var timer;
+      window.addEventListener("resize", function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          if (root && !scrollDead && isDesktop() !== desktopState) rebuildTriggers();
+        }, 250);
+      }, { passive: true });
+    }
+
     // Footer + hamburger: the button's outline fades in as the footer arrives
     $r(".footer-wrap").each(function () {
       gsap.timeline({
@@ -828,9 +909,11 @@
       });
     });
 
-    ScrollTrigger.matchMedia({
-      // ----- desktop + tablet -----
-      "(min-width: 721px)": function () {
+    // Plain width check instead of ScrollTrigger.matchMedia(): matchMedia contexts survive page
+    // transitions and skip re-running, which silently dropped the footer effects after navigating.
+    desktopState = isDesktop();
+    if (desktopState) {
+
         // Header arrow turns while the header scrolls away
         $r(".home-header").each(function () {
           if (!$(this).find(".arrow").length) return;
@@ -841,11 +924,11 @@
 
         // Footer: rounded edge flattens + arrow straightens
         $r(".footer-footer-wrap").each(function () {
-          gsap.timeline({
+          var tl = gsap.timeline({
             scrollTrigger: { trigger: this, start: "0% 100%", end: "100% 100%", scrub: 0 },
-          })
-            .to($r(".footer-rounded-div .rounded-div-wrap"), { height: 0, ease: "none" }, 0)
-            .from($r("footer .arrow"), { rotate: 15, ease: "none" }, 0);
+          });
+          tl.to($r(".footer-rounded-div .rounded-div-wrap"), { height: 0, ease: "none" }, 0);
+          if ($r("footer .arrow").length) tl.from($r("footer .arrow"), { rotate: 15, ease: "none" }, 0);
         });
 
         // About: arrow beside the portrait
@@ -871,17 +954,14 @@
             scrollTrigger: { trigger: root, start: "100% 100%", end: "100% 0%", scrub: 0 },
           }).to($r(".digital-ball .globe"), { ease: "none", rotate: 90 });
         }
-      },
+    } else {
 
-      // ----- phones -----
-      "(max-width: 720px)": function () {
         $r(".footer-wrap").each(function () {
           gsap.timeline({
             scrollTrigger: { trigger: this, start: "0% 100%", end: "100% 100%", scrub: 0 },
           }).to($r(".footer-rounded-div .rounded-div-wrap"), { height: 0, ease: "none" }, 0);
         });
-      },
-    });
+    }
   }
 
   /* ------------------------------------------------------------------ */

@@ -1,17 +1,21 @@
 import { site, projects, homeProjects, services, credentials } from "./data.mjs";
 import {
-  shell, navBar, arrow, hanger, roundBtn, normalBtn, link, socialLinks,
-  floatImages, workItems, workTiles, footerBig, footerContact, esc,
+  shell, navBar, arrow, hanger, poster, roundBtn, normalBtn, link, socialLinks,
+  floatImages, workItems, workItemsFull, workTiles, footerBig, footerContact, footerCase, esc,
 } from "./layout.mjs";
 
 const globe = `<div class="digital-ball"><div class="overlay"></div><div class="globe"><div class="globe-wrap"><div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle-hor"></div><div class="circle-hor-middle"></div></div></div></div>`;
+
+const bg = (slug) => `style="background-position:center center;background-repeat:no-repeat;background-size:cover;" data-bg="/assets/images/projects/${slug}.webp"`;
+const imgTile = (slug) => `<div class="flex-col"><div class="horizontal-single-item"><div class="overlay lazy" ${bg(slug)}></div></div></div>`;
+const vidTile = () => `<div class="flex-col"><div class="horizontal-single-item"><div class="overlay playpauze"><video class="overlay lazy" data-src="/assets/media/sajad-studio.mp4" poster="${poster}" loop muted playsinline></video></div></div></div>`;
 
 /* ===================== HOME ===================== */
 export function home() {
   const body = `
 <header class="section home-header theme-dark" data-scroll-section>
   <div class="overlay personal-image no-select once-in" data-scroll data-scroll-speed="-3" data-scroll-position="top">
-    <video class="hero-video" src="/assets/media/sajad-studio.mp4" poster="/assets/images/profile.webp" autoplay muted loop playsinline preload="auto"></video>
+    <video class="hero-video" src="/assets/media/sajad-studio.mp4" poster="${poster}" autoplay muted loop playsinline preload="auto"></video>
   </div>
   <div class="overlay get-height once-in once-in-secondary">
     <div class="hanger">
@@ -60,6 +64,17 @@ ${workTiles(homeProjects)}
   </div></div>
 </section>
 
+<section class="section horizontal-items" data-scroll-section>
+  <div class="container">
+    <div class="row row-1" data-scroll data-scroll-speed="-1" data-scroll-direction="horizontal">
+      ${imgTile("pakat")}${vidTile()}${imgTile("saraf")}${imgTile("vic")}
+    </div>
+    <div class="row row-2" data-scroll data-scroll-speed="1" data-scroll-direction="horizontal">
+      ${imgTile("fsa")}${imgTile("rava")}${vidTile()}${imgTile("savor")}
+    </div>
+  </div>
+</section>
+
 ${footerBig()}`;
 
   return shell({
@@ -70,33 +85,28 @@ ${footerBig()}`;
 
 /* ===================== WORK ===================== */
 export function work() {
+  const btn = (cls, label, active) =>
+    `<div class="btn btn-normal ${cls} ${active ? "active" : "not-active"}"><div class="btn-click magnetic" role="button" tabindex="0" data-strength="25" data-strength-text="15"><div class="btn-fill"></div><span class="btn-text"><span class="btn-text-inner change">${label}</span></span></div></div>`;
+
   const body = `
 <header class="section archive-header work-header" data-scroll-section>
   ${navBar()}
   <div class="container"><div class="row"><div class="flex-col">
-    <div class="header-above-h4"><div class="arrow big">${arrow}</div></div>
     <h1 class="once-in">Work <span class="count-nr">${projects.length}</span></h1>
   </div></div></div>
 </header>
 
 <section class="section work-filters" data-scroll-section>
   <div class="filter-row">
-    <div class="toggle-row">
-      <div class="btn btn-normal all-btn active"><div class="btn-click magnetic" role="button" tabindex="0" data-strength="25" data-strength-text="15"><div class="btn-fill"></div><span class="btn-text"><span class="btn-text-inner change">All</span></span></div></div>
-      <div class="btn btn-normal design-btn not-active"><div class="btn-click magnetic" role="button" tabindex="0" data-strength="25" data-strength-text="15"><div class="btn-fill"></div><span class="btn-text"><span class="btn-text-inner change">Design</span></span></div></div>
-      <div class="btn btn-normal development-btn not-active"><div class="btn-click magnetic" role="button" tabindex="0" data-strength="25" data-strength-text="15"><div class="btn-fill"></div><span class="btn-text"><span class="btn-text-inner change">Development</span></span></div></div>
-    </div>
-    <div class="grid-row">
-      <div class="btn btn-normal rows-btn active"><div class="btn-click magnetic" role="button" tabindex="0" data-strength="25" data-strength-text="15"><div class="btn-fill"></div><span class="btn-text"><span class="btn-text-inner change">Rows</span></span></div></div>
-      <div class="btn btn-normal columns-btn not-active"><div class="btn-click magnetic" role="button" tabindex="0" data-strength="25" data-strength-text="15"><div class="btn-fill"></div><span class="btn-text"><span class="btn-text-inner change">Columns</span></span></div></div>
-    </div>
+    <div class="toggle-row">${btn("all-btn", "All", true)}${btn("design-btn", "Design")}${btn("development-btn", "Development")}</div>
+    <div class="grid-row">${btn("rows-btn", "Rows", true)}${btn("columns-btn", "Columns")}</div>
   </div>
 </section>
 
-<section class="section work-grid large-work-grid grid-fade grid-rows-part visible" data-scroll-section>
+<section class="section work-grid small-work-grid grid-fade grid-rows-part visible" data-scroll-section>
   <div class="container">
-    <div class="grid-sub-title"><div class="flex-col"><h5>All projects</h5></div></div>
-    ${workItems(projects)}
+    <div class="grid-sub-title"><div class="flex-col"><h5>Project</h5></div><div class="flex-col"><h5>Role</h5></div><div class="flex-col"><h5>Services</h5></div><div class="flex-col"><h5>Platform</h5></div></div>
+    ${workItemsFull(projects)}
   </div>
 </section>
 
@@ -107,6 +117,54 @@ ${footerBig()}`;
   return shell({
     ns: "work", id: "work", path: "/work/", body, cursor: floatImages(projects),
     title: "Work", desc: `Selected projects by ${site.name}: products, platforms, brands and teaching.`,
+  });
+}
+
+/* ===================== PROJECT PAGE ===================== */
+export function caseStudy(p, i) {
+  const next = projects[(i + 1) % projects.length];
+  const main = p.links[0];
+  const linkItems = p.links.map((l) => link(l.href, esc(l.label), { external: !l.internal, arrow: true })).join("");
+  const ratio = Math.min(Math.max(p.ratio * 100, 36), 80).toFixed(1);
+
+  const body = `
+<div class="case-top-wrap theme-dark" data-scroll-section>
+  <header class="section case-header theme-dark">
+    ${navBar()}
+    <div class="container"><div class="row"><div class="flex-col">
+      <h1 class="once-in">${esc(p.title)}</h1>
+      <p class="once-in">${esc(p.role)}</p>
+    </div></div></div>
+  </header>
+</div>
+
+<section class="section case-intro" data-scroll-section>
+  <div class="container"><div class="row">
+    <div class="flex-col"><h5>Role</h5><div class="stripe"></div><p>${esc(p.role)}</p></div>
+    <div class="flex-col"><h5>Services</h5><div class="stripe"></div><p>${esc(p.tag)} · ${esc(p.platform)}</p></div>
+    <div class="flex-col"><h5>Links</h5><div class="stripe"></div><ul class="links-wrap">${linkItems}</ul></div>
+  </div></div>
+</section>
+
+<section class="section case-intro-image block-padding-bottom" data-scroll-section>
+  <div class="container">
+    <div class="btn-wrap">${roundBtn(main.href, esc(main.label), { external: !main.internal, s: 100, t: 50 })}</div>
+    <div class="single-image" style="--ratio:${ratio}%"><div class="overlay overlay-image lazy" role="img" aria-label="${esc(p.title)} preview" ${bg(p.slug)}></div></div>
+  </div>
+</section>
+
+<section class="section home-intro case-text" data-scroll-section>
+  <div class="container medium"><div class="row">
+    <div class="flex-col"><h4 class="span-lines animate">${esc(p.lead)}</h4></div>
+    <div class="flex-col"><div class="text-wrap fade-in animate">${p.body.map((t) => `<p>${esc(t)}</p>`).join("")}</div></div>
+  </div></div>
+</section>
+
+${footerCase(next)}`;
+
+  return shell({
+    ns: "case", id: "case", path: `/work/${p.slug}/`, body, label: p.title, navActive: "work",
+    title: p.title, desc: `${p.title} — ${p.lead} ${p.role}, by ${site.name}.`,
   });
 }
 
@@ -135,7 +193,7 @@ export function about() {
     </div>
     <div class="flex-col">
       <div class="single-about-image">
-        <div class="overlay" data-scroll data-scroll-speed="-1" role="img" aria-label="Portrait of ${site.name}"></div>
+        <div class="overlay about-photo" role="img" aria-label="Portrait of ${site.name}"></div>
         <div class="overlay"></div>
       </div>
     </div>
@@ -169,12 +227,14 @@ ${footerBig()}`;
 }
 
 /* ===================== CONTACT ===================== */
+const serviceOptions = ["Web development", "Product & interaction design", "AI & automation", "Teaching & training", "Something else"];
+
 export function contact() {
-  const field = (n, id, label, ph, { type = "text", name, area = false, auto = "" } = {}) => `
+  const field = (n, id, label, ph, { type = "text", name, area = false, auto = "", optional = false } = {}) => `
 <div class="form-col"><h5>${n}</h5><label class="label" for="${id}">${label}</label>${
     area
       ? `<textarea class="field" id="${id}" name="${name}" placeholder="${ph}" rows="1" required></textarea>`
-      : `<input class="field" id="${id}" name="${name}" type="${type}" placeholder="${ph}" required${auto ? ` autocomplete="${auto}"` : ""}>`
+      : `<input class="field" id="${id}" name="${name}" type="${type}" placeholder="${ph}"${optional ? "" : " required"}${auto ? ` autocomplete="${auto}"` : ""}>`
   }</div>`;
 
   const body = `
@@ -191,7 +251,11 @@ export function contact() {
           <form class="form-container" id="contact-form" novalidate>
             ${field("01", "f-name", "What’s your name?", "Your full name *", { name: "name", auto: "name" })}
             ${field("02", "f-email", "What’s your email?", "you@example.com *", { name: "email", type: "email", auto: "email" })}
-            ${field("03", "f-message", "What’s your message about?", "Tell me about your project *", { name: "message", area: true })}
+            ${field("03", "f-org", "What’s the name of your organisation?", "Company or project (optional)", { name: "organization", auto: "organization", optional: true })}
+            <div class="form-col services-col"><h5>04</h5><span class="label">What are you looking for?</span>
+              <div class="service-options" role="group" aria-label="Services">${serviceOptions.map((s) => `<button type="button" class="service-chip" aria-pressed="false" data-value="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+            </div>
+            ${field("05", "f-message", "What’s your message about?", "Tell me about your project *", { name: "message", area: true })}
             <input type="text" name="website" class="website-field" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="alert" id="form-alert" hidden><p></p></div>
             <div class="btn btn-round btn-contact-send"><div class="btn-click magnetic" data-strength="100" data-strength-text="50"><div class="btn-fill"></div><span class="btn-text"><span class="btn-text-inner">Send it!</span></span><button type="submit" class="form-btn" aria-label="Send message"></button></div></div>
@@ -201,10 +265,12 @@ export function contact() {
       <div class="flex-col once-in">
         <h5>Contact details</h5>
         <ul class="links-wrap">
-          ${link("mailto:" + site.email, "Email me", { arrow: true })}
-          ${link(site.whatsapp, "WhatsApp", { external: true })}
-          ${link(site.telegram, "Telegram", { external: true })}
+          ${link("mailto:" + site.email, site.email, { arrow: true })}
+          ${link(site.whatsapp, site.whatsappLabel, { external: true })}
+          ${link(site.telegram, site.telegramLabel, { external: true })}
         </ul>
+        <h5>Based in</h5>
+        <p class="contact-place">Kabul, Afghanistan<br><span class="contact-time"><span class="js-time">--:-- --</span></span></p>
         <h5>Socials</h5>
         <ul class="links-wrap">${socialLinks()}</ul>
       </div>
@@ -220,12 +286,12 @@ ${footerContact()}`;
   });
 }
 
-/* ===================== SUCCESS ===================== */
+/* ===================== SUCCESS / 404 ===================== */
 const messagePage = ({ ns, id, path, title, h1a, h1b, text, btn, robots }) => {
   const body = `
 <section class="section full-height error-header theme-dark" data-scroll-section>
   ${navBar()}
-  <div class="overlay overlay-video"><video class="overlay hero-video" src="/assets/media/sajad-studio.mp4" poster="/assets/images/profile.webp" autoplay muted loop playsinline preload="auto"></video></div>
+  <div class="overlay overlay-video"><video class="overlay hero-video" src="/assets/media/sajad-studio.mp4" poster="${poster}" autoplay muted loop playsinline preload="auto"></video></div>
   <div class="overlay overlay-dark"></div>
   <div class="container">
     <h1 class="once-in"><span>${h1a}</span><span>${h1b}</span></h1>
@@ -249,6 +315,7 @@ export const notFound = () =>
 export const pages = [
   ["index.html", home],
   ["work/index.html", work],
+  ...projects.map((p, i) => [`work/${p.slug}/index.html`, () => caseStudy(p, i)]),
   ["about/index.html", about],
   ["contact/index.html", contact],
   ["contact/success/index.html", success],
