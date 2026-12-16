@@ -1148,6 +1148,7 @@ body.cv-modal-open {
 
   .footer h2 > span {
     max-width: 100%;
+    letter-spacing: -.035em;
   }
 
   .footer h2 > span:last-child {
