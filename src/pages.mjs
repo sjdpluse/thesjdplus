@@ -28,7 +28,7 @@ export function home() {
   <div class="container once-in once-in-secondary">
     <div class="row"><div class="flex-col">
       <div class="header-above-h4" data-scroll data-scroll-speed="1"><div class="arrow big">${arrow}</div></div>
-      <h4><span>Software Engineer</span> & Digital Product Builder</h4>
+      <h4><span>Project Manager</span> & Software Developer</h4>
     </div></div>
   </div>
   <div class="big-name">
@@ -41,9 +41,9 @@ export function home() {
 
 <section class="section home-intro" data-scroll-section>
   <div class="container medium"><div class="row">
-    <div class="flex-col"><h4 class="span-lines animate">I build digital products that turn ambitious ideas into useful, reliable experiences.</h4></div>
+    <div class="flex-col"><h4 class="span-lines animate">I lead projects from clear plans to useful, reliable digital products.</h4></div>
     <div class="flex-col">
-      <div class="text-wrap fade-in animate"><p>My work sits where engineering, product design and problem-solving meet.</p></div>
+      <div class="text-wrap fade-in animate"><p>My foundation is software engineering and digital product building. I bring that hands-on perspective to planning, coordinating and delivering projects.</p></div>
       ${roundBtn("/about/", "About me", { attrs: 'data-scroll data-scroll-speed="2"' })}
     </div>
   </div></div>
@@ -79,7 +79,7 @@ ${footerBig()}`;
 
   return shell({
     ns: "home", id: "home", path: "/", body, cursor: floatImages(homeProjects),
-    title: `${site.name} • Software Engineer & Digital Product Builder`,
+    title: `${site.name} • Project Manager & Software Developer`,
   });
 }
 
@@ -116,7 +116,7 @@ ${footerBig()}`;
 
   return shell({
     ns: "work", id: "work", path: "/work/", body, cursor: floatImages(projects),
-    title: "Work", desc: `Selected projects by ${site.name}: products, platforms, brands and teaching.`,
+    title: "Work", desc: `Selected software, digital product and operational projects by ${site.name}.`,
   });
 }
 
@@ -174,7 +174,7 @@ export function about() {
 <header class="section about-header" data-scroll-section>
   ${navBar()}
   <div class="container"><div class="row"><div class="flex-col">
-    <h1 class="once-in"><span>Curious mind.</span> <span>Builder’s mindset.</span></h1>
+    <h1 class="once-in"><span>Project-minded.</span> <span>Engineering-led.</span></h1>
   </div></div></div>
 </header>
 
@@ -187,9 +187,10 @@ export function about() {
   <div class="container"><div class="row">
     <div class="flex-col">
       <div class="arrow">${arrow}</div>
-      <p>I’m ${site.name}, a software engineer and digital product builder based in Kabul, Afghanistan. I enjoy turning complex problems into clear, usable experiences — across the full stack, from interface and interaction to backend systems, automation and AI-powered workflows.</p>
-      <p style="margin-top:1.2em">Beyond building products, I teach technology and help others get hands-on with programming and generative AI. I care about the details, but never lose sight of the bigger picture: making something that genuinely works.</p>
-      <p style="margin-top:1.2em;opacity:.55">Independent by mindset. Product-minded by nature.</p>
+      <p>I’m ${site.name}, a Project Manager and Software Developer based in Kabul, Afghanistan. I bring projects from idea to delivery by clarifying goals, organising priorities, coordinating execution and staying hands-on with the technology that makes the solution work.</p>
+      <p style="margin-top:1.2em">My background combines operational leadership, IT coordination and full-stack development. I’ve managed day-to-day operations at Savor and Muslimy English Academy, led the computer department at Future Scholars Academy, and designed and built digital products such as Pakat and Saraf.</p>
+      <p style="margin-top:1.2em">That combination helps me connect business needs with practical plans and dependable software. I value clear communication, thoughtful decisions and accountable delivery — making sure the right things get built, and built well.</p>
+      <p style="margin-top:1.2em;opacity:.55">Clear direction. Practical execution. Thoughtful engineering.</p>
     </div>
     <div class="flex-col">
       <div class="single-about-image">
@@ -202,7 +203,7 @@ export function about() {
 
 <section class="section about-services" data-scroll-section>
   <div class="container">
-    <div class="row"><div class="flex-col" style="width:100%"><h4 class="span-lines animate">What I do, and what I care about while doing it.</h4></div></div>
+    <div class="row"><div class="flex-col" style="width:100%"><h4 class="span-lines animate">From project direction to hands-on development.</h4></div></div>
     <div class="row">
       ${services.map((s) => `<div class="flex-col"><h5>${s.n}</h5><h4>${esc(s.title)}</h4><div class="stripe"></div><p>${esc(s.text)}</p></div>`).join("")}
     </div>
@@ -222,12 +223,12 @@ ${footerBig()}`;
 
   return shell({
     ns: "about", id: "about", path: "/about/", body,
-    title: "About", desc: `About ${site.name} — software engineer, product builder and instructor in Kabul, Afghanistan.`,
+    title: "About", desc: `About ${site.name} — Project Manager and Software Developer combining project delivery, operational leadership and full-stack engineering in Kabul, Afghanistan.`,
   });
 }
 
 /* ===================== CONTACT ===================== */
-const serviceOptions = ["Web development", "Product & interaction design", "AI & automation", "Teaching & training", "Something else"];
+const serviceOptions = ["Project management & delivery", "Software development", "Operations & process improvement", "AI & automation", "Something else"];
 
 export function contact() {
   const field = (n, id, label, ph, { type = "text", name, area = false, auto = "", optional = false } = {}) => `
