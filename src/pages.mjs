@@ -219,6 +219,10 @@ export function about() {
       <p style="margin-top:1.2em">My background combines operational leadership, IT coordination and full-stack development. I’ve managed day-to-day operations at Savor and Muslimy English Academy, led the computer department at Future Scholars Academy, and designed and built digital products such as Pakat and Saraf.</p>
       <p style="margin-top:1.2em">That combination helps me connect business needs with practical plans and dependable software. I value clear communication, thoughtful decisions and accountable delivery — making sure the right things get built, and built well.</p>
       <p style="margin-top:1.2em;opacity:.55">Clear direction. Practical execution. Thoughtful engineering.</p>
+      <div class="cv-actions">
+        ${roundBtn("https://github.com/sjdpluse/res-design/raw/refs/heads/main/for%20me/SJDplus-CV.pdf", "Download CV", { external: true, s: 70, t: 35 })}
+        <a class="cv-preview-link" href="https://raw.githubusercontent.com/sjdpluse/res-design/main/for%20me/pv.jpg" target="_blank" rel="noopener noreferrer">Preview CV <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
     <div class="flex-col">
       <div class="single-about-image">
