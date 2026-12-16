@@ -8,6 +8,7 @@ Multi-page portfolio built from the Dennis Snellenberg reference project supplie
 
 ## Structure
 - `src/data.mjs` — all personal content (name, links, projects, services, credentials)
+- Work and project case studies use the MacBook frame sourced from `for me/project thumnails/device-mbp-16-lower-nonotch.png` in `sjdpluse/res-design`.
 - `src/layout.mjs` — shared partials (shell, navigation, footers, project lists)
 - `src/pages.mjs` — one template per page
 - `public/assets/js/site.js` — all interactions
