@@ -147,7 +147,7 @@ export function caseStudy(p, i) {
 <section class="section case-intro" data-scroll-section>
   <div class="container"><div class="row">
     <div class="flex-col"><h5>Role</h5><div class="stripe"></div><p>${esc(p.role)}</p></div>
-    <div class="flex-col"><h5>Focus</h5><div class="stripe"></div><p>${esc(p.tag)}</p></div>
+    <div class="flex-col"><h5>Focus / Platform</h5><div class="stripe"></div><p>${esc(p.tag)} · ${esc(p.platform)}</p></div>
     <div class="flex-col"><h5>Links</h5><div class="stripe"></div><ul class="links-wrap">${linkItems}</ul></div>
   </div></div>
 </section>
