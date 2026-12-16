@@ -184,7 +184,7 @@ export const footerContact = () => `
 </div>`;
 
 /* ---------- page shell ---------- */
-export function shell({ ns, id, title, desc = description, path, body, cursor = false, robots = "", label = "", navActive = "" }) {
+export function shell({ ns, id, title, desc = description, path, body, cursor = false, robots = "", label = "", navActive = "", pageOverlay = "" }) {
   const url = site.url + path;
   const fullTitle = ns === "home" ? title : `${title} • ${site.name}`;
   return `<!DOCTYPE html>
@@ -216,6 +216,7 @@ ${fixedNav(navActive || ns)}
 <div class="main-wrap" data-scroll-container>
 ${body}
 </div>
+${pageOverlay}
 </main>
 ${js("vendor/jquery.min.js")}
 ${js("vendor/js.cookie.min.js")}

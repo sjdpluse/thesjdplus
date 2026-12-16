@@ -303,6 +303,80 @@
   /* Everything that runs on each page                                    */
   /* ------------------------------------------------------------------ */
 
+  function initCVPreview() {
+    var trigger = rq(".cv-preview-button");
+    var modal = rq(".cv-preview-modal");
+    if (!trigger || !modal || modal.getAttribute("data-cv-initialized") === "true") return;
+
+    modal.setAttribute("data-cv-initialized", "true");
+    var dialog = modal.querySelector(".cv-preview-dialog");
+    var closeButton = modal.querySelector(".cv-preview-close");
+    var previewImage = modal.querySelector(".cv-preview-image");
+
+    // The local WebP is requested as soon as About is rendered and decoded before it is shown.
+    if (previewImage) {
+      previewImage.addEventListener("load", function () { modal.classList.add("image-ready"); }, { once: true });
+      if (previewImage.complete && previewImage.naturalWidth) {
+        modal.classList.add("image-ready");
+      } else if (previewImage.decode) {
+        previewImage.decode().then(function () {
+          modal.classList.add("image-ready");
+        }).catch(function () {});
+      }
+    }
+
+    function openPreview() {
+      modal.inert = false;
+      modal.setAttribute("aria-hidden", "false");
+      modal.classList.add("is-open");
+      document.body.classList.add("cv-modal-open");
+      if (scroll && !scrollDead) scroll.stop();
+      window.requestAnimationFrame(function () {
+        if (closeButton) closeButton.focus({ preventScroll: true });
+        else if (dialog) dialog.focus({ preventScroll: true });
+      });
+    }
+
+    function closePreview() {
+      if (!modal.classList.contains("is-open")) return;
+      modal.classList.remove("is-open");
+      modal.setAttribute("aria-hidden", "true");
+      modal.inert = true;
+      document.body.classList.remove("cv-modal-open");
+      if (scroll && !scrollDead) scroll.start();
+      trigger.focus({ preventScroll: true });
+    }
+
+    trigger.addEventListener("click", openPreview);
+    modal.querySelectorAll("[data-cv-close]").forEach(function (button) {
+      button.addEventListener("click", closePreview);
+    });
+
+    modal.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closePreview();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      var focusable = Array.prototype.slice.call(
+        modal.querySelectorAll('a[href], button:not([disabled])')
+      ).filter(function (el) { return el.offsetParent !== null; });
+      if (!focusable.length) return;
+
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
   function initScript() {
     initWindowInnerheight();
     initCheckTouchDevice();
@@ -314,6 +388,7 @@
     initScrollLetters();
     initTricksWords();
     initContactForm();
+    initCVPreview();
     initTimeZone();
     initYear();
     initCredits();

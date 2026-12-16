@@ -197,6 +197,26 @@ ${footerCase(next)}`;
 }
 
 /* ===================== ABOUT ===================== */
+const cvPreviewModal = `<div class="cv-preview-modal" id="cv-preview-modal" aria-hidden="true" inert>
+  <button class="cv-preview-backdrop" type="button" data-cv-close aria-label="Close CV preview"></button>
+  <section class="cv-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="cv-preview-title" tabindex="-1">
+    <header class="cv-preview-toolbar">
+      <div class="cv-preview-heading">
+        <span class="cv-preview-kicker">DOCUMENT / 01</span>
+        <h3 id="cv-preview-title">Curriculum Vitae</h3>
+      </div>
+      <div class="cv-preview-controls">
+        <a href="/assets/documents/SJDplus-CV.pdf" download="SJDplus-CV.pdf" class="cv-preview-download">Download PDF <span aria-hidden="true">↓</span></a>
+        <button type="button" class="cv-preview-close" data-cv-close aria-label="Close preview">×</button>
+      </div>
+    </header>
+    <div class="cv-preview-stage">
+      <div class="cv-preview-loading" aria-hidden="true"><span></span></div>
+      <img class="cv-preview-image" src="/assets/images/cv-preview.webp" alt="Preview of Sajad Ali Mohammadi's CV" loading="eager" decoding="async">
+    </div>
+  </section>
+</div>`;
+
 export function about() {
   const body = `
 <header class="section about-header" data-scroll-section>
@@ -220,9 +240,19 @@ export function about() {
       <p style="margin-top:1.2em">That combination helps me connect business needs with practical plans and dependable software. I value clear communication, thoughtful decisions and accountable delivery — making sure the right things get built, and built well.</p>
       <p style="margin-top:1.2em;opacity:.55">Clear direction. Practical execution. Thoughtful engineering.</p>
       <div class="cv-actions">
-        ${roundBtn("https://github.com/sjdpluse/res-design/raw/refs/heads/main/for%20me/SJDplus-CV.pdf", "Download CV", { external: true, s: 70, t: 35 })}
-        <a class="cv-preview-link" href="https://raw.githubusercontent.com/sjdpluse/res-design/main/for%20me/pv.jpg" target="_blank" rel="noopener noreferrer">Preview CV <span aria-hidden="true">↗</span></a>
+        <div class="btn btn-round cv-download">
+          <a href="/assets/documents/SJDplus-CV.pdf" download="SJDplus-CV.pdf" class="btn-click magnetic" data-strength="70" data-strength-text="35">
+            <div class="btn-fill"></div><span class="btn-text"><span class="btn-text-inner">Download CV <span aria-hidden="true">↓</span></span></span>
+          </a>
+        </div>
+        <button type="button" class="cv-preview-button" aria-haspopup="dialog" aria-controls="cv-preview-modal">
+          <span class="cv-preview-button-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.5"/></svg>
+          </span>
+          <span>Preview CV</span><span class="cv-preview-button-arrow" aria-hidden="true">↗</span>
+        </button>
       </div>
+
     </div>
     <div class="flex-col">
       <div class="single-about-image">
@@ -256,6 +286,7 @@ ${footerBig()}`;
   return shell({
     ns: "about", id: "about", path: "/about/", body,
     title: "About", desc: `About ${site.name} — Project Manager and Software Developer combining project delivery, operational leadership and full-stack engineering in Kabul, Afghanistan.`,
+    pageOverlay: cvPreviewModal,
   });
 }
 

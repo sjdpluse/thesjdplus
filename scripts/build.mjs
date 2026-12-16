@@ -1,4 +1,4 @@
-import { mkdir, writeFile, stat } from "node:fs/promises";
+import { mkdir, writeFile, stat, readFile, unlink } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { pages } from "../src/pages.mjs";
@@ -27,6 +27,9 @@ async function makeIcons(source,outDir){
   await write("favicon.ico",Buffer.concat([head,p32]));
 }
 async function main(){await mkdir(out,{recursive:true});await copyPublic(pub,out);const images=path.join(out,"assets/images");
+const cvPreviewSource=path.join(images,"cv-preview.jpg");
+await optimize(await readFile(cvPreviewSource),path.join(images,"cv-preview.webp"),"CV preview",{widths:[1100,1000,900],qualities:[86,82,78,74],maxBytes:260000});
+await unlink(cvPreviewSource);
 const deviceFrame=await download(deviceFrameSource),deviceFramePath=path.join(images,"device-mbp-16-lower-nonotch.png");await mkdir(path.dirname(deviceFramePath),{recursive:true});await writeFile(deviceFramePath,await sharp(deviceFrame).png({compressionLevel:9}).toBuffer());console.log("MacBook device frame copied: "+kb(deviceFrame.length));
 const profile=await download("for me/profile/profile.png");await optimize(profile,path.join(images,"profile.webp"),"Profile",{widths:[1000,820,680],qualities:[84,80,76,72,68],maxBytes:320000});await makeIcons(profile,out);
 for(const [slug,source] of projects){const data=await download(source);await optimize(data,path.join(images,"projects",slug+".webp"),slug,{widths:[1600,1400,1200,960,800],qualities:[84,80,76,72,68],maxBytes:500000})}

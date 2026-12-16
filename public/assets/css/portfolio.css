@@ -801,12 +801,12 @@ html{scroll-behavior:auto}
 }
 
 
-/* CV actions — compact call-to-action within the About introduction */
+/* CV actions — on-brand download and preview controls */
 .cv-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1.1rem 1.5rem;
+  gap: 1rem 1.25rem;
   margin-top: clamp(2rem, 3vw, 3rem);
 }
 
@@ -814,22 +814,297 @@ html{scroll-behavior:auto}
   margin: 0;
 }
 
-.cv-preview-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-  color: inherit;
-  font-size: .78rem;
-  line-height: 1.2;
-  text-decoration: none;
-  opacity: .62;
-  transition: opacity .3s ease;
+.cv-actions .cv-download .btn-click {
+  min-width: 10.5rem;
 }
 
-.cv-preview-link:hover {
+.cv-preview-button {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  padding: .75rem 1.15rem;
+  border: 1px solid rgba(28, 29, 32, .22);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-dark, #1c1d20);
+  font: inherit;
+  font-size: .82rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .35s ease, color .35s ease, border-color .35s ease, transform .35s ease;
+}
+
+.cv-preview-button:hover {
+  color: #fff;
+  background: var(--color-dark, #1c1d20);
+  border-color: var(--color-dark, #1c1d20);
+  transform: translateY(-2px);
+}
+
+.cv-preview-button:focus-visible,
+.cv-preview-close:focus-visible,
+.cv-preview-download:focus-visible {
+  outline: 2px solid var(--color-blue, #315efb);
+  outline-offset: 4px;
+}
+
+.cv-preview-button-icon,
+.cv-preview-button-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cv-preview-button-icon svg {
+  display: block;
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.cv-preview-button-arrow {
+  margin-left: .15rem;
+  font-size: 1rem;
+  transition: transform .35s ease;
+}
+
+.cv-preview-button:hover .cv-preview-button-arrow {
+  transform: translate(2px, -2px);
+}
+
+body.cv-modal-open {
+  overflow: hidden !important;
+}
+
+/* Full-screen CV viewer sits outside the Locomotive scroll container. */
+.cv-preview-modal {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(.65rem, 2.5vw, 2rem);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease, visibility .22s ease;
+}
+
+.cv-preview-modal.is-open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cv-preview-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgba(15, 16, 18, .84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: default;
+}
+
+.cv-preview-dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 1060px);
+  max-height: calc(100dvh - 2rem);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 8px;
+  background: #f0efed;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .38);
+  transform: translateY(16px) scale(.985);
+  transition: transform .32s cubic-bezier(.16, 1, .3, 1);
+}
+
+.cv-preview-modal.is-open .cv-preview-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.cv-preview-toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.6rem;
+  padding: .8rem 1.2rem;
+  border-bottom: 1px solid rgba(28, 29, 32, .12);
+  background: #f7f6f3;
+  color: #1c1d20;
+}
+
+.cv-preview-kicker {
+  display: block;
+  margin-bottom: .3rem;
+  font-size: .58rem;
+  letter-spacing: .13em;
+  opacity: .5;
+}
+
+.cv-preview-heading h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+.cv-preview-controls {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+}
+
+.cv-preview-download {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: inherit;
+  font-size: .75rem;
+  text-decoration: none;
+  opacity: .7;
+  transition: opacity .25s ease;
+}
+
+.cv-preview-download:hover {
   opacity: 1;
 }
 
-.cv-preview-link span {
-  font-size: 1rem;
+.cv-preview-close {
+  display: inline-flex;
+  width: 2.45rem;
+  height: 2.45rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(28, 29, 32, .16);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .25s ease, background .25s ease, border-color .25s ease;
+}
+
+.cv-preview-close:hover {
+  color: #fff;
+  background: #1c1d20;
+  border-color: #1c1d20;
+}
+
+.cv-preview-stage {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: clamp(.65rem, 2vw, 1.25rem);
+  background: #deddd9;
+}
+
+.cv-preview-image {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 7.5rem);
+  object-fit: contain;
+  box-shadow: 0 8px 34px rgba(0, 0, 0, .16);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.cv-preview-modal.image-ready .cv-preview-image {
+  opacity: 1;
+}
+
+.cv-preview-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cv-preview-loading span {
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 2px solid rgba(28, 29, 32, .16);
+  border-top-color: #1c1d20;
+  border-radius: 50%;
+  animation: cv-preview-spin .7s linear infinite;
+}
+
+.cv-preview-modal.image-ready .cv-preview-loading {
+  opacity: 0;
+}
+
+@keyframes cv-preview-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media screen and (max-width: 720px) {
+  .cv-actions {
+    gap: .8rem;
+  }
+
+  .cv-preview-modal {
+    padding: .45rem;
+  }
+
+  .cv-preview-dialog {
+    width: 100%;
+    max-height: calc(100dvh - .9rem);
+    border-radius: 6px;
+  }
+
+  .cv-preview-toolbar {
+    min-height: 3.9rem;
+    padding: .6rem .75rem;
+  }
+
+  .cv-preview-stage {
+    padding: .45rem;
+  }
+
+  .cv-preview-image {
+    max-height: calc(100dvh - 5.6rem);
+  }
+
+  .cv-preview-controls {
+    gap: .45rem;
+  }
+
+  .cv-preview-download {
+    font-size: .68rem;
+  }
+
+  .cv-preview-close {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-preview-modal,
+  .cv-preview-dialog,
+  .cv-preview-image,
+  .cv-preview-button {
+    transition: none !important;
+    animation: none !important;
+  }
 }
