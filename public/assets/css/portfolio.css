@@ -815,7 +815,13 @@ html{scroll-behavior:auto}
 }
 
 .cv-actions .cv-download .btn-click {
-  min-width: 10.5rem;
+  width: clamp(8rem, 10vw, 10.5rem);
+  height: clamp(8rem, 10vw, 10.5rem);
+  min-width: 0;
+  min-height: 0;
+  flex: 0 0 auto;
+  aspect-ratio: 1;
+  box-sizing: border-box;
 }
 
 .cv-preview-button {
@@ -1106,5 +1112,59 @@ body.cv-modal-open {
   .cv-preview-button {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+
+/* ---- SJDplus footer identity and responsive headline ---- */
+/* Keep the footer portrait aligned with the headline rather than hanging below the text baseline. */
+.footer .profile-picture {
+  vertical-align: middle;
+  transform: translateY(-.035em);
+}
+
+/* The shared bottom-footer partial is used by every page. */
+.bottom-footer .credits p {
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 720px) {
+  .cv-actions .cv-download .btn-click {
+    width: 8rem;
+    height: 8rem;
+    min-width: 8rem;
+    min-height: 8rem;
+    flex: 0 0 8rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+
+  .footer h2 {
+    max-width: 100%;
+    font-size: clamp(2.15rem, 9.6vw, 3.75rem);
+    line-height: 1.02;
+    letter-spacing: -.035em;
+  }
+
+  .footer h2 > span {
+    max-width: 100%;
+  }
+
+  .footer h2 > span:last-child {
+    white-space: nowrap;
+  }
+
+  .footer .profile-picture {
+    width: .82em;
+    height: .82em;
+    margin-right: .1em;
+    vertical-align: middle;
+    transform: translateY(-.055em);
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .footer h2 {
+    font-size: clamp(2rem, 9.6vw, 2.15rem);
   }
 }
