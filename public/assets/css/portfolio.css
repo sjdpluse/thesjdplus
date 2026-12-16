@@ -425,7 +425,7 @@ html{scroll-behavior:auto}
 .work-header-layout {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(16rem, .55fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(15rem, .5fr);
   align-items: end;
   gap: clamp(2rem, 5vw, 6rem);
   padding-top: clamp(2.5rem, 7vw, 7rem);
@@ -441,9 +441,9 @@ html{scroll-behavior:auto}
 }
 
 .work-header .work-header-main h1 {
-  max-width: 10.5ch;
+  max-width: none;
   margin: 0;
-  font-size: clamp(4.1rem, 9.1vw, 9.25rem);
+  font-size: clamp(3.8rem, 7vw, 7.5rem);
   line-height: .88;
   letter-spacing: -.065em;
   font-weight: 500;
@@ -687,7 +687,7 @@ html{scroll-behavior:auto}
   }
 
   .work-header .work-header-main h1 {
-    font-size: clamp(4rem, 9vw, 6.8rem);
+    font-size: clamp(3.8rem, 7vw, 6.4rem);
   }
 
   .work-archive-grid .grid-sub-title {
