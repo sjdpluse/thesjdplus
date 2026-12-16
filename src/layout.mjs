@@ -173,7 +173,7 @@ ${bottomFooter()}
 
 const bottomFooter = () => `
 <div class="container no-padding"><div class="row bottom-footer">
-<div class="flex-col"><div class="credits"><h5>Version</h5><p><span class="js-year">2026</span> © Edition</p></div><div class="time"><h5>Local time</h5><p><span class="js-time">--:-- --</span></p></div></div>
+<div class="flex-col"><div class="credits"><h5>Version</h5><p>SJDplus Developments</p></div><div class="time"><h5>Local time</h5><p><span class="js-time">--:-- --</span></p></div></div>
 <div class="flex-col"><div class="socials"><h5>Socials</h5><ul>${socialLinks(20, 10, { footer: true })}</ul><div class="stripe"></div></div></div>
 </div></div>`;
 
