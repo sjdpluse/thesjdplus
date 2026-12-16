@@ -20,7 +20,7 @@ export const site = {
 };
 
 export const description =
-  "Sajad Ali Mohammadi — Software Engineer and digital product builder based in Kabul, Afghanistan. Full-stack development, product design, AI-powered workflows and teaching.";
+  "Sajad Ali Mohammadi — Project Manager and Software Developer based in Kabul, Afghanistan. Project planning and delivery, operational leadership, full-stack development, digital products and AI-powered workflows.";
 
 // First 4 appear on the home page, all of them on /work/ and each one has its own page at /work/<slug>/.
 // Roles and descriptions come from "for me/project thumnails/info's.txt" in sjdpluse/res-design.
@@ -112,10 +112,10 @@ export const homeProjects = projects.slice(0, 4);
 export const greetings = ["Hello", "سلام", "Salam", "Bonjour", "Hola", "Ciao", "Merhaba", "Hallo"];
 
 export const services = [
-  { n: "01", title: "Full-stack development", text: "Building dependable web products, APIs and data-driven applications." },
-  { n: "02", title: "Product & interaction", text: "Turning complex workflows into focused, intuitive experiences." },
-  { n: "03", title: "AI & automation", text: "Creating practical AI-enabled tools and intelligent workflows." },
-  { n: "04", title: "Teaching & leadership", text: "Teaching programming and AI while helping teams move from ideas to delivery." },
+  { n: "01", title: "Project management", text: "Planning scope, priorities and milestones; coordinating execution and keeping delivery aligned with goals." },
+  { n: "02", title: "Software development", text: "Building reliable full-stack applications, APIs and data-driven systems from interface to backend." },
+  { n: "03", title: "Operations & coordination", text: "Bringing structure to day-to-day work, aligning people and tasks, and improving how work gets done." },
+  { n: "04", title: "Digital products & automation", text: "Turning business needs into useful digital products, streamlined workflows and practical AI-powered tools." },
 ];
 
 export const credentials = [
