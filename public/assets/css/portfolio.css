@@ -186,3 +186,223 @@ html{scroll-behavior:auto}
     min-height: 7.5em;
   }
 }
+
+
+/* ---- Work archive: MacBook mockup previews and case-study layout ---- */
+/* Keep the work archive aligned with the reference: clean filters, clear hierarchy and device-led previews. */
+.work-header-intro {
+  max-width: 38em;
+  margin-top: 1.25em;
+  line-height: 1.45;
+  opacity: .68;
+}
+
+.work-filters .toggle-row {
+  flex-wrap: wrap;
+  gap: .25em .35em;
+}
+
+.work-filters .toggle-row .btn {
+  margin-right: 0;
+}
+
+.work-filters .filter-count {
+  display: inline-block;
+  margin-left: .3em;
+  font-size: .72em;
+  opacity: .55;
+  vertical-align: .12em;
+}
+
+.work-filters .toggle-row .btn.active .filter-count {
+  opacity: .8;
+}
+
+/* The source PNG is the same 16-inch lower-bezel MacBook frame used by the reference site.
+   Its screen geometry follows the original frame: 79.5% width, 45.3% vertical centre,
+   and a 1.6:1 screen ratio. */
+.project-device {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100 / 56.8;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.project-device-screen {
+  position: absolute;
+  z-index: 1;
+  width: 79.5%;
+  aspect-ratio: 1.6 / 1;
+  top: 45.3%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  background: var(--project-screen-bg, #f1f1f1);
+  border-radius: 1.2% 1.2% 0 0;
+}
+
+.project-device-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--project-screen-fit, cover);
+  object-position: var(--project-screen-position, center center);
+  transform: scale(1);
+  transition: transform .8s cubic-bezier(.16, 1, .3, 1);
+}
+
+.project-device-frame {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.work-tiles ul li a .tile-image.project-tile-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #e9e9e7;
+}
+
+.work-tiles ul li a .tile-image.project-tile-image::before {
+  padding-top: 62.5%;
+}
+
+.work-tiles ul li a .tile-image.project-tile-image .project-device {
+  flex: 0 0 100%;
+  width: 100%;
+  margin: 0;
+}
+
+.work-tiles ul li a:hover .project-device-image {
+  transform: scale(1.025);
+}
+
+.project-device--case {
+  width: min(100%, 1320px);
+  margin: 0 auto;
+}
+
+.project-device-stage {
+  padding-top: calc(var(--section-padding) * .75);
+  padding-bottom: calc(var(--section-padding) * .9);
+  background: #f0f0ee;
+}
+
+.project-device-stage .container {
+  max-width: 1540px;
+}
+
+.case-visual-label {
+  display: flex;
+  align-items: center;
+  gap: 1.25em;
+  margin: 0 0 1.6em;
+}
+
+.case-visual-label h5 {
+  margin: 0;
+  flex: 0 0 auto;
+  opacity: .58;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.case-visual-label .stripe {
+  flex: 1 1 auto;
+  margin: 0;
+  background: rgba(28, 29, 32, .2);
+}
+
+.project-device-stage .btn-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.25em;
+}
+
+.case-outcome {
+  margin-top: 2em;
+  padding: 1.2em 1.4em;
+  border-left: 2px solid currentColor;
+  background: rgba(28, 29, 32, .045);
+}
+
+.case-outcome h5 {
+  margin: 0 0 .65em;
+  opacity: .55;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+
+.case-outcome p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media screen and (max-width: 720px) {
+  .work-header-intro {
+    max-width: 27em;
+    font-size: .95em;
+  }
+
+  .work-filters .toggle-row {
+    width: 100%;
+    justify-content: flex-start;
+    gap: .3em .4em;
+  }
+
+  .work-filters .toggle-row .btn {
+    font-size: .78em;
+  }
+
+  .work-filters .toggle-row .btn .btn-text {
+    margin-right: .1em;
+  }
+
+  .work-tiles ul li a .tile-image.project-tile-image::before {
+    padding-top: 62.5%;
+  }
+
+  .project-device-stage {
+    padding-top: 2.5em;
+    padding-bottom: 3em;
+  }
+
+  .project-device-stage .container {
+    padding-left: calc(var(--container-padding) * .65);
+    padding-right: calc(var(--container-padding) * .65);
+  }
+
+  .project-device--case {
+    width: 104%;
+    margin-left: -2%;
+  }
+
+  .project-device-stage .btn-wrap {
+    margin-top: 1em;
+  }
+
+  .project-device-stage .btn-wrap .btn,
+  .project-device-stage .btn-wrap .btn-click {
+    width: 6.5em;
+    height: 6.5em;
+  }
+
+  .case-outcome {
+    padding: 1em 1.1em;
+  }
+}
+
+@media screen and (max-width: 390px) {
+  .work-filters .toggle-row .btn {
+    font-size: .72em;
+  }
+}
