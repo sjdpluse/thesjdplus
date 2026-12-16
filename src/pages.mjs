@@ -90,37 +90,52 @@ ${footerBig()}`;
 export function work() {
   const btn = (cls, label, active) =>
     `<div class="btn btn-normal ${cls} ${active ? "active" : "not-active"}"><div class="btn-click magnetic" role="button" tabindex="0" data-strength="25" data-strength-text="15"><div class="btn-fill"></div><span class="btn-text"><span class="btn-text-inner change">${label}</span></span></div></div>`;
-  const count = (category) => projects.filter((p) => p.cats.split(/\s+/).includes(category)).length;
+  const count = (category) => projects.filter((p) => p.cats.split(/\\s+/).includes(category)).length;
 
   const body = `
 <header class="section archive-header work-header" data-scroll-section>
   ${navBar()}
-  <div class="container"><div class="row"><div class="flex-col">
-    <h1 class="once-in">Work <span class="count-nr">${projects.length}</span></h1>
-    <p class="work-header-intro once-in">A selection of digital products, software projects and work I have helped lead — from planning and operations to hands-on development.</p>
-  </div></div></div>
+  <div class="container">
+    <div class="row">
+      <div class="flex-col">
+        <div class="work-header-layout">
+          <div class="work-header-main">
+            <p class="work-eyebrow once-in">Portfolio / Selected projects</p>
+            <h1 class="once-in"><span>Creating next level</span><span>digital products</span></h1>
+          </div>
+          <div class="work-header-aside once-in">
+            <p class="work-header-intro">A selection of projects shaped through product thinking, software development, creative direction and operational leadership.</p>
+            <p class="work-project-count"><strong>${String(projects.length).padStart(2, "0")}</strong><span>Selected projects<br>Based in Kabul, Afghanistan</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </header>
 
 <section class="section work-filters" data-scroll-section>
   <div class="filter-row">
-    <div class="toggle-row">
+    <div class="toggle-row" role="group" aria-label="Filter projects">
       ${btn("all-btn", `All <span class="filter-count">${projects.length}</span>`, true)}
       ${btn("management-btn", `Management <span class="filter-count">${count("management")}</span>`)}
       ${btn("development-btn", `Development <span class="filter-count">${count("development")}</span>`)}
       ${btn("design-btn", `Design <span class="filter-count">${count("design")}</span>`)}
+      ${btn("education-btn", `Education <span class="filter-count">${count("education")}</span>`)}
     </div>
-    <div class="grid-row">${btn("rows-btn", "Rows", true)}${btn("columns-btn", "Columns")}</div>
   </div>
 </section>
 
-<section class="section work-grid small-work-grid grid-fade grid-rows-part visible" data-scroll-section>
+<section class="section work-grid work-archive-grid" data-scroll-section>
   <div class="container">
-    <div class="grid-sub-title"><div class="flex-col"><h5>Project</h5></div><div class="flex-col"><h5>Role</h5></div><div class="flex-col"><h5>Focus</h5></div><div class="flex-col"><h5>Platform</h5></div></div>
+    <div class="grid-sub-title">
+      <div class="flex-col"><h5>Project</h5></div>
+      <div class="flex-col"><h5>Role</h5></div>
+      <div class="flex-col"><h5>Services</h5></div>
+      <div class="flex-col"><h5>Platform</h5></div>
+    </div>
     ${workItemsFull(projects)}
   </div>
 </section>
-
-${workTiles(projects, "grid-fade grid-columns-part")}
 
 ${footerBig()}`;
 
