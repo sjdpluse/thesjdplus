@@ -86,12 +86,16 @@ export const navBar = () => `
 /* ---------- work lists ---------- */
 const projLink = (p) => `href="/work/${p.slug}/"`;
 
-export const floatImages = (list) => `
+export const floatImages = (list, { workCovers = false, label = "View" } = {}) => `
 <div class="mouse-pos-list-image no-select" aria-hidden="true"><div class="mouse-pos-list-image-bounce overlay"><div class="float-image-wrap">
-${list.map((p) => `<li class="mouse-pos-list-image-inner ${p.cats} visible"><div class="overlay overlay-image lazy" style="background-color:#1c1d20;background-position:center center;background-repeat:no-repeat;background-size:cover;" data-bg="/assets/images/projects/${p.slug}.webp"></div></li>`).join("")}
+${list.map((p) => {
+  const image = workCovers && p.workCover ? p.workCover.src : `/assets/images/projects/${p.slug}.webp`;
+  const background = p.mediaBackground || "#1c1d20";
+  return `<li class="mouse-pos-list-image-inner ${p.cats} visible"><div class="overlay overlay-image lazy" style="background-color:${esc(background)};background-position:center center;background-repeat:no-repeat;background-size:cover;" data-bg="${esc(image)}"></div></li>`;
+}).join("")}
 </div></div></div>
 <div class="mouse-pos-list-btn no-select" aria-hidden="true"></div>
-<div class="mouse-pos-list-span no-select" aria-hidden="true"><p>View</p></div>`;
+<div class="mouse-pos-list-span no-select" aria-hidden="true"><p>${esc(label)}</p></div>`;
 
 export const workItemsFull = (list) => `
 <ul class="work-items mouse-pos-list-image-wrap">
