@@ -101,3 +101,88 @@ html{scroll-behavior:auto}
 .case-text .text-wrap p+p{margin-top:1.2em}
 .error-header .container p{left:auto;right:4vw;max-width:14em}
 @media screen and (max-width:720px){.error-header .container p{right:auto;max-width:none}}
+
+
+/* ---- Contact form visibility and small-screen layout ---- */
+/* Keep service choices legible on the dark contact form on every device. */
+.contact-header .service-options {
+  align-items: stretch;
+}
+
+.contact-header .service-options .service-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .8em 1.15em;
+  color: #fff;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .58);
+  font-family: inherit;
+  font-size: .84em;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: none;
+  opacity: 1;
+  visibility: visible;
+  white-space: normal;
+}
+
+.contact-header .service-options .service-chip:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .16);
+  border-color: #fff;
+}
+
+.contact-header .service-options .service-chip.active,
+.contact-header .service-options .service-chip.active:hover {
+  color: #1c1d20;
+  background: #fff;
+  border-color: #fff;
+}
+
+.contact-header .service-options .service-chip:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+@media screen and (max-width: 720px) {
+  .contact-header .services-col {
+    padding-bottom: 1.5em;
+  }
+
+  .contact-header .service-options {
+    width: 100%;
+    max-width: none;
+    gap: .55em;
+    padding-top: 1em;
+  }
+
+  .contact-header .service-options .service-chip {
+    flex: 1 1 calc(50% - .55em);
+    min-width: calc(50% - .55em);
+    min-height: 48px;
+    padding: .8em .75em;
+    font-size: .88em;
+  }
+
+  /* Put the send control after the message field instead of floating over it. */
+  .contact-header .btn-contact-send {
+    display: flex;
+    float: none;
+    clear: both;
+    position: relative;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 1.5em 0 0;
+    transform: none;
+  }
+
+  .contact-header .btn-contact-send .btn-click {
+    width: 7.5em;
+    height: 7.5em;
+    min-width: 7.5em;
+    min-height: 7.5em;
+  }
+}
