@@ -255,7 +255,13 @@
     root = container;
     scroller = container.querySelector("[data-scroll-container]");
 
-    scroll = new LocomotiveScroll({ el: scroller, smooth: !reduced });
+    // Keep one consistent, eased scroll profile on every route, including Home and Work.
+    scroll = new LocomotiveScroll({
+      el: scroller,
+      smooth: !reduced,
+      lerp: 0.075,
+      multiplier: 0.9,
+    });
     scrollDead = false;
 
     scroll.on("scroll", function (args) {
@@ -548,6 +554,7 @@
     $r(".management-btn").on("click", function () { setFilter($(this), "management"); });
     $r(".development-btn").on("click", function () { setFilter($(this), "development"); });
     $r(".design-btn").on("click", function () { setFilter($(this), "design"); });
+    $r(".education-btn").on("click", function () { setFilter($(this), "education"); });
 
     // rows <-> columns
     $r(".grid-row .btn").on("click", function () {

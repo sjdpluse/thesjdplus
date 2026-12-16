@@ -99,7 +99,26 @@ ${list.map((p) => {
 
 export const workItemsFull = (list) => `
 <ul class="work-items mouse-pos-list-image-wrap">
-${list.map((p) => `<li class="${p.cats} visible"><div class="stripe animate"></div><a ${projLink(p)} class="row"><div class="flex-col"><h4><span>${esc(p.title)}</span></h4></div><div class="flex-col animate"><p>${esc(p.role)}</p></div><div class="flex-col animate"><p>${esc(p.tag)}</p></div><div class="flex-col animate"><p>${esc(p.platform)}</p></div></a></li>`).join("")}
+${list.map((p, i) => `<li class="${p.cats} visible">
+  <div class="stripe animate"></div>
+  <a ${projLink(p)} class="row" aria-label="View ${esc(p.title)} project">
+    <div class="flex-col work-project-col">
+      <div class="work-project-identity">
+        ${p.workCover ? `<div class="work-project-thumb">
+          <img src="${esc(p.workCover.src)}" alt="${esc(p.workCover.alt)}" loading="lazy" decoding="async">
+          <span class="work-project-credit">Photo · ${esc(p.workCover.credit)}</span>
+        </div>` : ""}
+        <div class="work-project-copy">
+          <span class="work-project-number">${String(i + 1).padStart(2, "0")}</span>
+          <h4><span>${esc(p.title)}</span></h4>
+        </div>
+      </div>
+    </div>
+    <div class="flex-col"><span class="work-meta-label">Role</span><p>${esc(p.role)}</p></div>
+    <div class="flex-col"><span class="work-meta-label">Services</span><p>${esc(p.tag)}</p></div>
+    <div class="flex-col"><span class="work-meta-label">Platform</span><p>${esc(p.platform)}</p></div>
+  </a>
+</li>`).join("")}
 <div class="stripe last animate"></div>
 </ul>`;
 
