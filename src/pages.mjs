@@ -7,6 +7,9 @@ import {
 const globe = `<div class="digital-ball"><div class="overlay"></div><div class="globe"><div class="globe-wrap"><div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle-hor"></div><div class="circle-hor-middle"></div></div></div></div>`;
 
 const bg = (slug) => `style="background-position:center center;background-repeat:no-repeat;background-size:cover;" data-bg="/assets/images/projects/${slug}.webp"`;
+const nextCaseCursor = () => `
+<div class="mouse-pos-list-btn no-select" aria-hidden="true"></div>
+<div class="mouse-pos-list-span no-select" aria-hidden="true"><p>Next case</p></div>`;
 const imgTile = (slug) => `<div class="flex-col"><div class="horizontal-single-item"><div class="overlay lazy" ${bg(slug)}></div></div></div>`;
 const vidTile = () => `<div class="flex-col"><div class="horizontal-single-item"><div class="overlay playpauze"><video class="overlay lazy" data-src="/assets/media/sajad-studio.mp4" poster="${poster}" loop muted playsinline></video></div></div></div>`;
 
@@ -122,7 +125,7 @@ ${workTiles(projects, "grid-fade grid-columns-part")}
 ${footerBig()}`;
 
   return shell({
-    ns: "work", id: "work", path: "/work/", body, cursor: floatImages(projects),
+    ns: "work", id: "work", path: "/work/", body, cursor: floatImages(projects, { workCovers: true }),
     title: "Work", desc: `Selected projects by ${site.name}: project leadership, software development, digital products and operations.`,
   });
 }
@@ -173,7 +176,7 @@ export function caseStudy(p, i) {
 ${footerCase(next)}`;
 
   return shell({
-    ns: "case", id: "case", path: `/work/${p.slug}/`, body, label: p.title, navActive: "work",
+    ns: "case", id: "case", path: `/work/${p.slug}/`, body, cursor: nextCaseCursor(), label: p.title, navActive: "work",
     title: p.title, desc: `${p.title} — ${p.lead} ${p.role}, by ${site.name}.`,
   });
 }
