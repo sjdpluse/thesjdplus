@@ -96,10 +96,10 @@ export const projects = [
     slug: "rava", title: "Rava", role: "Brand & Digital", tag: "Brand Identity", platform: "Brand", cats: "design interaction", ratio: 1,
     mediaFit: "contain", mediaBackground: "#1231C5", mediaAlt: "Rava brand mark on a blue background",
     workCover: {
-      src: "https://images.unsplash.com/photo-1781444428955-cd212e0ab129?auto=format&fit=crop&w=1200&q=82",
-      alt: "Abstract digital artwork with geometric shapes and gradients",
-      credit: "Brecht Corbeel",
-      source: "https://unsplash.com/photos/abstract-digital-art-with-claude-text-and-geometric-shapes-NxWxK1jFaho",
+      src: "https://images.unsplash.com/photo-1744049559733-b4b61c7bbcc7?auto=format&fit=crop&w=1200&q=82",
+      alt: "An artist's workspace with paint, brushes and a color palette",
+      credit: "Ashe Walker",
+      source: "https://unsplash.com/photos/an-artists-workspace-with-brushes-paint-and-coffee-l26h-Dny520",
     },
     lead: "Brand identity and digital direction.",
     body: [
