@@ -687,7 +687,7 @@ html{scroll-behavior:auto}
   }
 
   .work-header .work-header-main h1 {
-    font-size: clamp(3.8rem, 7vw, 6.4rem);
+    font-size: clamp(3.7rem, 6.3vw, 6.4rem);
   }
 
   .work-archive-grid .grid-sub-title {
