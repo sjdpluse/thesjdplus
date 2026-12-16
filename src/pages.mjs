@@ -90,7 +90,7 @@ ${footerBig()}`;
 export function work() {
   const btn = (cls, label, active) =>
     `<div class="btn btn-normal ${cls} ${active ? "active" : "not-active"}"><div class="btn-click magnetic" role="button" tabindex="0" data-strength="25" data-strength-text="15"><div class="btn-fill"></div><span class="btn-text"><span class="btn-text-inner change">${label}</span></span></div></div>`;
-  const count = (category) => projects.filter((p) => p.cats.split(/\\s+/).includes(category)).length;
+  const count = (category) => projects.filter((p) => p.cats.split(/\s+/).includes(category)).length;
 
   const body = `
 <header class="section archive-header work-header" data-scroll-section>
