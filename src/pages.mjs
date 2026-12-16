@@ -1,7 +1,7 @@
 import { site, projects, homeProjects, services, credentials } from "./data.mjs";
 import {
   shell, navBar, arrow, hanger, poster, roundBtn, normalBtn, link, socialLinks,
-  floatImages, workItems, workItemsFull, workTiles, footerBig, footerContact, footerCase, esc,
+  floatImages, workItems, workItemsFull, workTiles, projectDevice, footerBig, footerContact, footerCase, esc,
 } from "./layout.mjs";
 
 const globe = `<div class="digital-ball"><div class="overlay"></div><div class="globe"><div class="globe-wrap"><div class="circle"></div><div class="circle"></div><div class="circle"></div><div class="circle-hor"></div><div class="circle-hor-middle"></div></div></div></div>`;
@@ -87,25 +87,32 @@ ${footerBig()}`;
 export function work() {
   const btn = (cls, label, active) =>
     `<div class="btn btn-normal ${cls} ${active ? "active" : "not-active"}"><div class="btn-click magnetic" role="button" tabindex="0" data-strength="25" data-strength-text="15"><div class="btn-fill"></div><span class="btn-text"><span class="btn-text-inner change">${label}</span></span></div></div>`;
+  const count = (category) => projects.filter((p) => p.cats.split(/\s+/).includes(category)).length;
 
   const body = `
 <header class="section archive-header work-header" data-scroll-section>
   ${navBar()}
   <div class="container"><div class="row"><div class="flex-col">
     <h1 class="once-in">Work <span class="count-nr">${projects.length}</span></h1>
+    <p class="work-header-intro once-in">A selection of digital products, software projects and work I have helped lead — from planning and operations to hands-on development.</p>
   </div></div></div>
 </header>
 
 <section class="section work-filters" data-scroll-section>
   <div class="filter-row">
-    <div class="toggle-row">${btn("all-btn", "All", true)}${btn("design-btn", "Design")}${btn("development-btn", "Development")}</div>
+    <div class="toggle-row">
+      ${btn("all-btn", `All <span class="filter-count">${projects.length}</span>`, true)}
+      ${btn("management-btn", `Management <span class="filter-count">${count("management")}</span>`)}
+      ${btn("development-btn", `Development <span class="filter-count">${count("development")}</span>`)}
+      ${btn("design-btn", `Design <span class="filter-count">${count("design")}</span>`)}
+    </div>
     <div class="grid-row">${btn("rows-btn", "Rows", true)}${btn("columns-btn", "Columns")}</div>
   </div>
 </section>
 
 <section class="section work-grid small-work-grid grid-fade grid-rows-part visible" data-scroll-section>
   <div class="container">
-    <div class="grid-sub-title"><div class="flex-col"><h5>Project</h5></div><div class="flex-col"><h5>Role</h5></div><div class="flex-col"><h5>Services</h5></div><div class="flex-col"><h5>Platform</h5></div></div>
+    <div class="grid-sub-title"><div class="flex-col"><h5>Project</h5></div><div class="flex-col"><h5>Role</h5></div><div class="flex-col"><h5>Focus</h5></div><div class="flex-col"><h5>Platform</h5></div></div>
     ${workItemsFull(projects)}
   </div>
 </section>
@@ -116,7 +123,7 @@ ${footerBig()}`;
 
   return shell({
     ns: "work", id: "work", path: "/work/", body, cursor: floatImages(projects),
-    title: "Work", desc: `Selected software, digital product and operational projects by ${site.name}.`,
+    title: "Work", desc: `Selected projects by ${site.name}: project leadership, software development, digital products and operations.`,
   });
 }
 
@@ -125,7 +132,6 @@ export function caseStudy(p, i) {
   const next = projects[(i + 1) % projects.length];
   const main = p.links[0];
   const linkItems = p.links.map((l) => link(l.href, esc(l.label), { external: !l.internal, arrow: true })).join("");
-  const ratio = Math.min(Math.max(p.ratio * 100, 36), 80).toFixed(1);
 
   const body = `
 <div class="case-top-wrap theme-dark" data-scroll-section>
@@ -141,22 +147,26 @@ export function caseStudy(p, i) {
 <section class="section case-intro" data-scroll-section>
   <div class="container"><div class="row">
     <div class="flex-col"><h5>Role</h5><div class="stripe"></div><p>${esc(p.role)}</p></div>
-    <div class="flex-col"><h5>Services</h5><div class="stripe"></div><p>${esc(p.tag)} · ${esc(p.platform)}</p></div>
+    <div class="flex-col"><h5>Focus</h5><div class="stripe"></div><p>${esc(p.tag)}</p></div>
     <div class="flex-col"><h5>Links</h5><div class="stripe"></div><ul class="links-wrap">${linkItems}</ul></div>
   </div></div>
 </section>
 
-<section class="section case-intro-image block-padding-bottom" data-scroll-section>
+<section class="section case-intro-image project-device-stage block-padding-bottom" data-scroll-section>
   <div class="container">
+    <div class="case-visual-label"><h5>Project preview</h5><div class="stripe"></div></div>
+    ${projectDevice(p, "case")}
     <div class="btn-wrap">${roundBtn(main.href, esc(main.label), { external: !main.internal, s: 100, t: 50 })}</div>
-    <div class="single-image" style="--ratio:${ratio}%"><div class="overlay overlay-image lazy" role="img" aria-label="${esc(p.title)} preview" ${bg(p.slug)}></div></div>
   </div>
 </section>
 
 <section class="section home-intro case-text" data-scroll-section>
   <div class="container medium"><div class="row">
     <div class="flex-col"><h4 class="span-lines animate">${esc(p.lead)}</h4></div>
-    <div class="flex-col"><div class="text-wrap fade-in animate">${p.body.map((t) => `<p>${esc(t)}</p>`).join("")}</div></div>
+    <div class="flex-col">
+      <div class="text-wrap fade-in animate">${p.body.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+      ${p.outcome ? `<div class="case-outcome"><h5>Outcome</h5><p>${esc(p.outcome)}</p></div>` : ""}
+    </div>
   </div></div>
 </section>
 
