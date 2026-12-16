@@ -6,6 +6,7 @@ const root=process.cwd(),out=path.join(root,"dist"),pub=path.join(root,"public")
 const raw="https://raw.githubusercontent.com/sjdpluse/res-design/main/";
 const projects=[["belal","for me/project thumnails/belal.png"],["fsa","for me/project thumnails/fsa.png"],["muslimy","for me/project thumnails/muslimy.png"],["pakat","for me/project thumnails/pakat.png"],["rava","for me/project thumnails/rava.png"],["saraf","for me/project thumnails/saraf.png"],["savor","for me/project thumnails/savor.png"],["sepedaar","for me/project thumnails/sepedaar foundation.png"],["vic","for me/project thumnails/vic.png"]];
 const certificates=[["cs50-python","for me/certificate/harvard cs50 certifacte.png"],["gemini-faculty","for me/certificate/gemini faculty certifacate.png"],["school-graduation","for me/certificate/12th grade graduation certifacte.png"]];
+const deviceFrameSource="for me/project thumnails/device-mbp-16-lower-nonotch.png";
 const kb=n=>(n/1024).toFixed(1)+" KB";
 async function download(relative){const url=raw+relative.split("/").map(encodeURIComponent).join("/");const res=await fetch(url,{redirect:"follow",headers:{"User-Agent":"SJDPlus-Portfolio-Build"}});if(!res.ok)throw new Error("Could not download source asset ("+res.status+"): "+relative);return Buffer.from(await res.arrayBuffer())}
 async function optimize(buffer,output,label,{widths,qualities,maxBytes}){let best;for(const width of widths){for(const quality of qualities){best=await sharp(buffer).rotate().resize({width,withoutEnlargement:true}).webp({quality,effort:5,smartSubsample:true}).toBuffer();if(best.length<=maxBytes)break}if(best.length<=maxBytes)break}await mkdir(path.dirname(output),{recursive:true});await writeFile(output,best);console.log(label+" | "+kb(buffer.length)+" → "+kb(best.length)+" | -"+Math.max(0,100-best.length/buffer.length*100).toFixed(0)+"%")}
@@ -26,6 +27,7 @@ async function makeIcons(source,outDir){
   await write("favicon.ico",Buffer.concat([head,p32]));
 }
 async function main(){await mkdir(out,{recursive:true});await copyPublic(pub,out);const images=path.join(out,"assets/images");
+const deviceFrame=await download(deviceFrameSource),deviceFramePath=path.join(images,"device-mbp-16-lower-nonotch.png");await mkdir(path.dirname(deviceFramePath),{recursive:true});await writeFile(deviceFramePath,await sharp(deviceFrame).png({compressionLevel:9}).toBuffer());console.log("MacBook device frame copied: "+kb(deviceFrame.length));
 const profile=await download("for me/profile/profile.png");await optimize(profile,path.join(images,"profile.webp"),"Profile",{widths:[1000,820,680],qualities:[84,80,76,72,68],maxBytes:320000});await makeIcons(profile,out);
 for(const [slug,source] of projects){const data=await download(source);await optimize(data,path.join(images,"projects",slug+".webp"),slug,{widths:[1600,1400,1200,960,800],qualities:[84,80,76,72,68],maxBytes:500000})}
 for(const [slug,source] of certificates){const data=await download(source);await optimize(data,path.join(images,"certificates",slug+".webp"),slug,{widths:[2200,1900,1600,1400],qualities:[90,88,85,82,78],maxBytes:900000})}

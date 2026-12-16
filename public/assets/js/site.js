@@ -545,8 +545,9 @@
     }
 
     $r(".all-btn").on("click", function () { setFilter($(this), null); });
-    $r(".design-btn").on("click", function () { setFilter($(this), "design"); });
+    $r(".management-btn").on("click", function () { setFilter($(this), "management"); });
     $r(".development-btn").on("click", function () { setFilter($(this), "development"); });
+    $r(".design-btn").on("click", function () { setFilter($(this), "design"); });
 
     // rows <-> columns
     $r(".grid-row .btn").on("click", function () {

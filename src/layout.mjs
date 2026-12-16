@@ -105,9 +105,28 @@ ${list.map((p) => `<li class="${p.cats} visible"><div class="stripe animate"></d
 <div class="stripe last animate"></div>
 </ul>`;
 
+export const projectDevice = (p, variant = "tile") => `
+<div class="project-device project-device--${variant}"
+  style="--project-screen-fit:${esc(p.mediaFit || "cover")};--project-screen-position:${esc(p.mediaPosition || "center center")};--project-screen-bg:${esc(p.mediaBackground || "#F1F1F1")}">
+  <div class="project-device-screen">
+    <img class="project-device-image lazy"
+      data-src="/assets/images/projects/${p.slug}.webp"
+      alt="${esc(p.mediaAlt || (p.title + " project preview"))}"
+      loading="lazy" decoding="async">
+  </div>
+  <img class="project-device-frame"
+    src="/assets/images/device-mbp-16-lower-nonotch.png"
+    alt="" aria-hidden="true" loading="lazy" decoding="async">
+</div>`;
+
 export const workTiles = (list, cls = "work-tiles-home") => `
 <section class="section work-tiles ${cls}" data-scroll-section><div class="container"><ul>
-${list.map((p) => `<li class="${p.cats} visible"><div class="single-tile-wrap"><a ${projLink(p)} class="row"><div class="flex-col"><div class="tile-image"><div class="overlay overlay-image lazy" style="background-color:#1c1d20;background-position:center center;background-repeat:no-repeat;background-size:cover;" data-bg="/assets/images/projects/${p.slug}.webp" role="img" aria-label="${esc(p.title)} preview"></div></div></div><div class="flex-col"><h4><span>${esc(p.title)}</span></h4><div class="stripe"></div></div><div class="flex-col"><p>${esc(p.role)}</p></div><div class="flex-col"><p>${esc(p.tag)}</p></div></a></div></li>`).join("")}
+${list.map((p) => `<li class="${p.cats} visible"><div class="single-tile-wrap"><a ${projLink(p)} class="row" aria-label="View ${esc(p.title)} project">
+  <div class="flex-col"><div class="tile-image project-tile-image">${projectDevice(p, "tile")}</div></div>
+  <div class="flex-col"><h4><span>${esc(p.title)}</span></h4><div class="stripe"></div></div>
+  <div class="flex-col"><p>${esc(p.role)}</p></div>
+  <div class="flex-col"><p>${esc(p.tag)}</p></div>
+</a></div></li>`).join("")}
 </ul></div></section>`;
 
 /* ---------- footers ---------- */
