@@ -799,3 +799,37 @@ html{scroll-behavior:auto}
     gap: .8rem .75rem;
   }
 }
+
+
+/* CV actions — compact call-to-action within the About introduction */
+.cv-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.1rem 1.5rem;
+  margin-top: clamp(2rem, 3vw, 3rem);
+}
+
+.cv-actions .btn {
+  margin: 0;
+}
+
+.cv-preview-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: inherit;
+  font-size: .78rem;
+  line-height: 1.2;
+  text-decoration: none;
+  opacity: .62;
+  transition: opacity .3s ease;
+}
+
+.cv-preview-link:hover {
+  opacity: 1;
+}
+
+.cv-preview-link span {
+  font-size: 1rem;
+}
