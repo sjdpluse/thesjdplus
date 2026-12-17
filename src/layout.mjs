@@ -32,11 +32,10 @@ export const normalBtn = (href, label, { external = false } = {}) => `
 const socials = [
   ["Instagram", site.instagram],
   ["LinkedIn", site.linkedin],
-  ["GitHub", site.github],
   ["Telegram", site.telegram],
 ];
 export const socialLinks = (s = 20, t = 10, { footer = false } = {}) =>
-  socials.filter(([l]) => !(footer && l === "GitHub")).map(([l, h]) => link(h, l, { external: true, s, t })).join("");
+  socials.map(([l, h]) => link(h, l, { external: true, s, t })).join("");
 
 /* ---------- loader ---------- */
 const loader = (ns, label) => `

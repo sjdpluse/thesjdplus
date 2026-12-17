@@ -12,7 +12,6 @@ export const site = {
   telegramLabel: "@SJDPLUS",
   instagram: "https://www.instagram.com/seejaai/",
   linkedin: "https://www.linkedin.com/in/sajad-ali-mohammadi-659028380/",
-  github: "https://github.com/sjdpluse",
   timeZone: "Asia/Kabul",
   // Contact form delivery. Leave empty to use the mailto fallback.
   // To receive real emails: create a free key at https://web3forms.com and paste it here.
@@ -41,7 +40,6 @@ export const projects = [
     ],
     links: [
       { label: "Open the bot", href: "https://t.me/sarafiaf_bot" },
-      { label: "GitHub", href: "https://github.com/sjdpluse/saraf" },
     ],
   },
   {
@@ -134,9 +132,9 @@ export const projects = [
     },
     lead: "A web project for an Australian client, currently in development.",
     body: [
-      "VIC is a web project I am developing for a client in Australia. The work is ongoing, with the source code maintained in its GitHub repository.",
+      "VIC is a web project I am developing for a client in Australia. The work is ongoing, with development focused on building and refining the web experience.",
     ],
-    links: [{ label: "GitHub", href: "https://github.com/sjdpluse/vic" }],
+    links: [],
   },
   {
     slug: "rava", title: "Rava", role: "Brand & Digital", tag: "Brand Identity", platform: "Brand", cats: "design interaction", ratio: 1,
