@@ -35,7 +35,7 @@ const socials = [
   ["Telegram", site.telegram],
 ];
 export const socialLinks = (s = 20, t = 10, { footer = false } = {}) =>
-  socials.filter(([l]) => !(footer && l === "GitHub")).map(([l, h]) => link(h, l, { external: true, s, t })).join("");
+  socials.map(([l, h]) => link(h, l, { external: true, s, t })).join("");
 
 /* ---------- loader ---------- */
 const loader = (ns, label) => `
