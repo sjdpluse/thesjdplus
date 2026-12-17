@@ -148,8 +148,12 @@ ${footerBig()}`;
 /* ===================== PROJECT PAGE ===================== */
 export function caseStudy(p, i) {
   const next = projects[(i + 1) % projects.length];
-  const main = p.links[0];
-  const linkItems = p.links.map((l) => link(l.href, esc(l.label), { external: !l.internal, arrow: true })).join("");
+  const links = p.links ?? [];
+  const main = links[0] ?? null;
+  const linkItems = links.map((l) => link(l.href, esc(l.label), { external: !l.internal, arrow: true })).join("");
+  const linksColumn = links.length
+    ? `<div class="flex-col"><h5>Links</h5><div class="stripe"></div><ul class="links-wrap">${linkItems}</ul></div>`
+    : "";
 
   const body = `
 <div class="case-top-wrap theme-dark" data-scroll-section>
@@ -166,7 +170,7 @@ export function caseStudy(p, i) {
   <div class="container"><div class="row">
     <div class="flex-col"><h5>Role</h5><div class="stripe"></div><p>${esc(p.role)}</p></div>
     <div class="flex-col"><h5>Focus / Platform</h5><div class="stripe"></div><p>${esc(p.tag)} · ${esc(p.platform)}</p></div>
-    <div class="flex-col"><h5>Links</h5><div class="stripe"></div><ul class="links-wrap">${linkItems}</ul></div>
+    ${linksColumn}
   </div></div>
 </section>
 
@@ -174,7 +178,7 @@ export function caseStudy(p, i) {
   <div class="container">
     <div class="case-visual-label"><h5>Project preview</h5><div class="stripe"></div></div>
     ${projectDevice(p, "case")}
-    <div class="btn-wrap">${roundBtn(main.href, esc(main.label), { external: !main.internal, s: 100, t: 50 })}</div>
+    ${main ? `<div class="btn-wrap">${roundBtn(main.href, esc(main.label), { external: !main.internal, s: 100, t: 50 })}</div>` : ""}
   </div>
 </section>
 
