@@ -19,13 +19,13 @@ export const site = {
 };
 
 export const description =
-  "Sajad Ali Mohammadi — Project Manager and Software Developer based in Kabul, Afghanistan. Project planning and delivery, operational leadership, full-stack development, digital products and AI-powered workflows.";
+  "Sajad Ali Mohammadi — Technical Project Manager focused on software development, digital transformation, operational improvement and delivery of practical digital products.";
 
 // First 4 appear on the home page, all of them on /work/ and each one has its own page at /work/<slug>/.
 // Roles and descriptions come from "for me/project thumnails/info's.txt" in sjdpluse/res-design.
 export const projects = [
   {
-    slug: "saraf", title: "Saraf", role: "Founder & Software Developer", tag: "Product & Automation", platform: "Telegram + Web", cats: "management development interaction", ratio: 0.584,
+    slug: "saraf", title: "Saraf", role: "Founder · Product & Software Development", tag: "Independent Digital Product", platform: "Telegram + Web", cats: "management development interaction", ratio: 0.584,
     mediaFit: "cover", mediaBackground: "#F4F6FA", mediaAlt: "Saraf financial information and Telegram service interface",
     workCover: {
       src: "https://images.unsplash.com/photo-1761850167081-473019536383?auto=format&fit=crop&w=1200&q=82",
@@ -33,17 +33,17 @@ export const projects = [
       credit: "Jakub Żerdzicki",
       source: "https://unsplash.com/photos/trader-analyzing-stock-market-data-on-smartphone-and-phone-494uYRfqWDc",
     },
-    lead: "A financial information service built for Afghanistan’s currency and digital-asset market.",
+    lead: "A financial information platform for Afghanistan’s currency and digital-asset market.",
     body: [
       "I designed and developed Saraf as a financial information system for Afghan users. Its Telegram bot shares currency and market information, including USD, gold, silver, USDT and local exchange rates.",
-      "The service grew to hundreds of active users each day. I built the bot and its supporting systems, including the backend, automated publishing workflow and administration tools.",
+      "I designed and developed the product and its supporting software. The technical scope, system architecture and implementation are documented in the project repository.",
     ],
     links: [
       { label: "Open the bot", href: "https://t.me/sarafiaf_bot" },
     ],
   },
   {
-    slug: "muslimy", title: "Muslimy English Academy", role: "Administrative Manager & Developer", tag: "Operations, Design & Media", platform: "Education", cats: "management development design", ratio: 0.365,
+    slug: "muslimy", title: "Muslimy English Academy", role: "Graphic Designer → Administrative Manager", tag: "Marketing & Operations", platform: "Education", cats: "management development design", ratio: 0.365,
     mediaFit: "cover", mediaPosition: "center 40%", mediaBackground: "#EAE9E8", mediaAlt: "Muslimy English Academy promotional cover",
     workCover: {
       src: "https://images.unsplash.com/photo-1776278705079-b2090290994e?auto=format&fit=crop&w=1200&q=82",
@@ -51,15 +51,15 @@ export const projects = [
       credit: "Compagnons",
       source: "https://unsplash.com/photos/stack-of-books-on-a-table-U3NvR6JJuiw",
     },
-    lead: "Administrative management, development, design and media for an English academy.",
+    lead: "Visual communication and later administrative management for an English academy.",
     body: [
-      "At Muslimy English Academy, I worked as a developer and general designer, producing banners, stickers and posters and covering the academy’s activities through photography and video.",
-      "I also served as administrative manager, organising and overseeing the centre’s day-to-day administrative work.",
+      "I spent two years as a graphic designer, creating promotional posters, banners and social content and supporting the academy’s advertising activities. Some published campaigns reached several thousand likes and contributed to stronger student recruitment.",
+      "In the latter part of my tenure, I took on administrative oversight: coordinating classes and instructors, checking attendance, and building and implementing the academy’s central database to replace fragmented paper-based records.",
     ],
     links: [{ label: "Facebook page", href: "https://www.facebook.com/people/Muslimy-English-Academy/100094936970834" }],
   },
   {
-    slug: "belal", title: "Bilal Dental Care", role: "Developer & General Designer", tag: "Design & Media", platform: "Healthcare", cats: "design interaction", ratio: 0.344,
+    slug: "belal", title: "Bilal Dental Care", role: "Graphic Designer & Videographer", tag: "Visual Communication", platform: "Healthcare", cats: "design interaction", ratio: 0.344,
     mediaFit: "cover", mediaBackground: "#E9EDF3", mediaAlt: "Bilal Dental Care visual identity and promotional cover",
     workCover: {
       src: "https://images.unsplash.com/photo-1657470179447-0f5aa16daa91?auto=format&fit=crop&w=1200&q=82",
@@ -69,12 +69,12 @@ export const projects = [
     },
     lead: "Visual communication, design and media production for a dental care centre.",
     body: [
-      "At Bilal Dental Care, I worked as a developer and general designer. My responsibilities included creating banners, stickers and posters, as well as filming and photographing the centre’s activities.",
+      "At Bilal Dental Care, I was responsible for graphic design and video production, including promotional banners, signage, posters for social media and interior clinic visuals. I delivered the planned creative materials and video content on schedule.",
     ],
     links: [{ label: "Facebook page", href: "https://www.facebook.com/Bilal.dental.care/?rdid=6JywdBcqrqYC2hiP" }],
   },
   {
-    slug: "savor", title: "Savor", role: "General Manager & Developer", tag: "Operations & Development", platform: "Restaurant", cats: "management development", ratio: 0.322,
+    slug: "savor", title: "Savor", role: "General Manager · Digital Systems Developer", tag: "Business Operations & Digital Transformation", platform: "Restaurant", cats: "management development", ratio: 0.322,
     mediaFit: "cover", mediaPosition: "center 42%", mediaBackground: "#29211B", mediaAlt: "Savor Fast Food restaurant brand and Facebook cover",
     workCover: {
       src: "https://images.unsplash.com/photo-1639604269286-eed01134fc01?auto=format&fit=crop&w=1200&q=82",
@@ -82,16 +82,16 @@ export const projects = [
       credit: "Omar Maldonado",
       source: "https://unsplash.com/photos/a-table-topped-with-plates-of-food-and-a-burger-H8pi3-YcF8k",
     },
-    lead: "General management paired with a custom online-ordering database system for a fast-food restaurant.",
+    lead: "Business management, digital ordering and AI-assisted operational reporting for a fast-food business.",
     body: [
-      "I led Savor’s general management and day-to-day operations, taking responsibility for the overall direction and running of the restaurant.",
-      "Alongside the management role, I designed and developed the restaurant’s online-ordering database system to support a more organised ordering process.",
+      "I was first hired to develop the brand’s visual identity and marketing materials. Regular advertising and promotional publishing contributed to a 15% increase in orders, based on figures recorded by the previous manager. I was later appointed General Manager and took responsibility for day-to-day business operations.",
+      "I designed and developed online ordering channels through a Telegram bot and website, together with databases supporting internal and customer-facing operations. I also built an AI-assisted reporting workflow using historical business data and GPT-4 API, comparing daily revenue and expenses with previous periods, identifying cost changes and surfacing potentially unnecessary spending. Voice messages could be transcribed and used to request management reports.",
     ],
-    outcome: "The online-ordering system contributed to the restaurant’s success and a reported 50% increase in net profit.",
+    outcome: "The combined work in management and digital operations helped the business move from operating at a loss to positive net income. This outcome is attributed to the broader operational improvements, not to one isolated tool.",
     links: [{ label: "Facebook page", href: "https://www.facebook.com/SavorFastFoodOfficial" }],
   },
   {
-    slug: "sepedaar", title: "Sepedaar Foundation", role: "Generative AI Instructor", tag: "AI Education", platform: "Education", cats: "education interaction", ratio: 0.456,
+    slug: "sepedaar", title: "Sepedaar Foundation", role: "Generative AI Instructor", tag: "Technical Education & Mentorship", platform: "Education", cats: "education interaction", ratio: 0.456,
     mediaFit: "contain", mediaBackground: "#FFFFFF", mediaAlt: "Sepedaar Foundation brand mark",
     workCover: {
       src: "https://images.unsplash.com/photo-1782088545589-46e4ece8190e?auto=format&fit=crop&w=1200&q=82",
@@ -99,14 +99,14 @@ export const projects = [
       credit: "Brecht Corbeel",
       source: "https://unsplash.com/photos/a-glowing-circuit-board-with-a-central-processing-unit-K2CxiP8UfSI",
     },
-    lead: "Instructor for the Generative AI Bootcamp.",
+    lead: "Practical Generative AI education and full-stack project mentorship.",
     body: [
-      "I joined Sepedaar Foundation as an instructor for its Generative AI Bootcamp, helping participants learn about practical generative-AI tools and workflows.",
+      "I was invited to teach dozens of learners how to use generative-AI models professionally and build practical full-stack systems. The training covered application development, databases, integrations, and taking real websites and applications from concept through deployment.",
     ],
     links: [{ label: "Instagram post", href: "https://www.instagram.com/p/DTzcSflDkmX/" }],
   },
   {
-    slug: "pakat", title: "Pakat", role: "Founder & Software Developer", tag: "Product & Development", platform: "Web + App", cats: "management development interaction", ratio: 1,
+    slug: "pakat", title: "Pakat", role: "Founder · Product & Software Development", tag: "Independent Digital Product", platform: "Web + App", cats: "management development interaction", ratio: 1,
     mediaFit: "contain", mediaBackground: "#EA3815", mediaAlt: "Pakat brand mark on its orange background",
     workCover: {
       src: "https://images.unsplash.com/photo-1758523670564-d1d6a734dc0b?auto=format&fit=crop&w=1200&q=82",
@@ -114,10 +114,10 @@ export const projects = [
       credit: "Vitaly Gariev",
       source: "https://unsplash.com/photos/couple-signing-for-a-package-delivery-at-the-door-Kd27X69pYyo",
     },
-    lead: "A digital marketplace designed to help Afghan businesses and everyday sellers build their presence online.",
+    lead: "A digital marketplace designed to help Afghan businesses and individual sellers establish an online presence.",
     body: [
-      "Pakat (پاکت) is a web and mobile marketplace that brings online shops and individual sellers together in one digital showcase.",
-      "I initiated the product and lead its development — shaping the concept, product direction and technical architecture while building the application.",
+      "Pakat (پاکت) is an independent marketplace project. Its product scope, architecture, implementation and technical decisions are documented in the project repository.",
+      "I initiated the product and lead its development, shaping its product direction and building the application.",
     ],
     links: [{ label: "Visit website", href: "https://pakataf.pages.dev" }],
   },
@@ -152,7 +152,7 @@ export const projects = [
     links: [{ label: "Get in touch", href: "/contact/", internal: true }],
   },
   {
-    slug: "fsa", title: "Future Scholars Academy", role: "Head of IT & Instructor", tag: "IT Leadership & Education", platform: "Education", cats: "management development design", ratio: 0.347,
+    slug: "fsa", title: "Future Scholars Academy", role: "General Manager · Computer Classes Department", tag: "Technical Leadership & Education", platform: "Education", cats: "management development design", ratio: 0.347,
     mediaFit: "cover", mediaBackground: "#F2F1EC", mediaAlt: "Future Scholars Academy brand and campaign cover",
     workCover: {
       src: "https://images.unsplash.com/photo-1778489769184-45868633c527?auto=format&fit=crop&w=1200&q=82",
@@ -160,16 +160,16 @@ export const projects = [
       credit: "Poddar Group of Institutions",
       source: "https://unsplash.com/photos/teacher-guiding-students-on-computer-in-classroom-ereEoYDIl20",
     },
-    lead: "Leading the computer department while teaching technology, programming and AI.",
+    lead: "Managing a computer education department and delivering practical technology training.",
     body: [
-      "At Future Scholars Academy, I led the computer department and taught several subjects, including CIT, DID, Programming and AI.",
-      "I also handled the academy’s general design and media work — producing banners, stickers and posters, and photographing and filming its activities.",
+      "I was invited to manage the Computer Classes Department and introduced a more practical teaching approach in place of the academy’s traditional CIT and DIT formats. I taught dozens of students, progressing from computer fundamentals to Photoshop, Illustrator, Adobe Premiere Pro, Excel and financial tools, and Generative AI.",
+      "",
     ],
     links: [{ label: "Facebook page", href: "https://www.facebook.com/people/Future-Scholars-Academy-اکادمی-دانشمندان-آینده/61574216770688" }],
   },
 ];
 
-export const homeProjects = projects.slice(0, 5);
+export const homeProjects = [projects.find((p) => p.slug === "saraf"), projects.find((p) => p.slug === "pakat"), projects.find((p) => p.slug === "savor")].filter(Boolean);
 
 export const greetings = ["Hello", "سلام", "Salam", "Bonjour", "Hola", "Ciao", "Merhaba", "Hallo"];
 
