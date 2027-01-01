@@ -169,7 +169,7 @@ export const projects = [
   },
 ];
 
-export const homeProjects = [projects.find((p) => p.slug === "saraf"), projects.find((p) => p.slug === "pakat"), projects.find((p) => p.slug === "savor")].filter(Boolean);
+export const homeProjects = [projects.find((p) => p.slug === "savor"), projects.find((p) => p.slug === "muslimy"), projects.find((p) => p.slug === "belal")].filter(Boolean);
 
 export const greetings = ["Hello", "سلام", "Salam", "Bonjour", "Hola", "Ciao", "Merhaba", "Hallo"];
 
