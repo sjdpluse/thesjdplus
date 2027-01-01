@@ -133,7 +133,7 @@ export function work() {
       <div class="flex-col"><h5>Services</h5></div>
       <div class="flex-col"><h5>Platform</h5></div>
     </div>
-    ${workItemsFull(projects.filter((p) => ["saraf", "pakat"].includes(p.slug)))}
+    <div class="portfolio-group"><p class="work-eyebrow">01 / Independent projects</p><h3>Products I initiated and built</h3>${workItemsFull(projects.filter((p) => ["saraf", "pakat"].includes(p.slug)))}</div>
     <div class="portfolio-group"><p class="work-eyebrow">02 / Professional experience</p><h3>Business operations & digital transformation</h3>${workItemsFull(projects.filter((p) => ["muslimy", "belal", "savor"].includes(p.slug)))}</div>
     <div class="portfolio-group"><p class="work-eyebrow">03 / Technical education & leadership</p><h3>Teaching, department management & mentorship</h3>${workItemsFull(projects.filter((p) => ["fsa", "sepedaar"].includes(p.slug)))}</div>
     <div class="portfolio-group"><p class="work-eyebrow">Additional work</p>${workItemsFull(projects.filter((p) => ["vic", "rava"].includes(p.slug)))}</div>
