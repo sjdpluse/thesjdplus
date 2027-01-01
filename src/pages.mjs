@@ -22,7 +22,7 @@ export function home() {
   </div>
   <div class="overlay get-height once-in once-in-secondary">
     <div class="hanger">
-      <p><span>Based </span><span>in </span><span>Kabul</span></p>
+      <p><span>Project </span><span>Leadership & </span><span>Engineering</span></p>
       ${hanger}
       ${globe}
     </div>
@@ -31,7 +31,7 @@ export function home() {
   <div class="container once-in once-in-secondary">
     <div class="row"><div class="flex-col">
       <div class="header-above-h4" data-scroll data-scroll-speed="1"><div class="arrow big">${arrow}</div></div>
-      <h4><span>Project Manager</span> & Software Developer</h4>
+      <h4><span>Technical Project Manager</span></h4>
     </div></div>
   </div>
   <div class="big-name">
@@ -44,9 +44,9 @@ export function home() {
 
 <section class="section home-intro" data-scroll-section>
   <div class="container medium"><div class="row">
-    <div class="flex-col"><h4 class="span-lines animate">I lead projects from clear plans to useful, reliable digital products.</h4></div>
+    <div class="flex-col"><h4 class="span-lines animate">I turn business needs into well-managed projects and practical digital systems.</h4></div>
     <div class="flex-col">
-      <div class="text-wrap fade-in animate"><p>My foundation is software engineering and digital product building. I bring that hands-on perspective to planning, coordinating and delivering projects.</p></div>
+      <div class="text-wrap fade-in animate"><p>I combine project leadership, operational experience and hands-on software development to plan, coordinate and deliver digital solutions that solve real business problems.</p></div>
       ${roundBtn("/about/", "About me", { attrs: 'data-scroll data-scroll-speed="2"' })}
     </div>
   </div></div>
@@ -104,7 +104,7 @@ export function work() {
             <h1 class="once-in"><span>Creating next level</span><span>digital products</span></h1>
           </div>
           <div class="work-header-aside once-in">
-            <p class="work-header-intro">A selection of projects shaped through product thinking, software development, creative direction and operational leadership.</p>
+            <p class="work-header-intro">Independent products, business transformation and technical leadership — presented separately so the role and contribution behind each can be understood.</p>
             <p class="work-project-count"><strong>${String(projects.length).padStart(2, "0")}</strong><span>Selected projects<br>Based in Kabul, Afghanistan</span></p>
           </div>
         </div>
@@ -133,7 +133,10 @@ export function work() {
       <div class="flex-col"><h5>Services</h5></div>
       <div class="flex-col"><h5>Platform</h5></div>
     </div>
-    ${workItemsFull(projects)}
+    ${workItemsFull(projects.filter((p) => ["saraf", "pakat"].includes(p.slug)))}
+    <div class="portfolio-group"><p class="work-eyebrow">02 / Professional experience</p><h3>Business operations & digital transformation</h3>${workItemsFull(projects.filter((p) => ["muslimy", "belal", "savor"].includes(p.slug)))}</div>
+    <div class="portfolio-group"><p class="work-eyebrow">03 / Technical education & leadership</p><h3>Teaching, department management & mentorship</h3>${workItemsFull(projects.filter((p) => ["fsa", "sepedaar"].includes(p.slug)))}</div>
+    <div class="portfolio-group"><p class="work-eyebrow">Additional work</p>${workItemsFull(projects.filter((p) => ["vic", "rava"].includes(p.slug)))}</div>
   </div>
 </section>
 
@@ -141,7 +144,7 @@ ${footerBig()}`;
 
   return shell({
     ns: "work", id: "work", path: "/work/", body, cursor: floatImages(projects, { workCovers: true }),
-    title: "Work", desc: `Selected projects by ${site.name}: project leadership, software development, digital products and operations.`,
+    title: "Work", desc: `Selected work by ${site.name}: independent digital products, business transformation and technical education.`,
   });
 }
 
@@ -239,8 +242,8 @@ export function about() {
   <div class="container"><div class="row">
     <div class="flex-col">
       <div class="arrow">${arrow}</div>
-      <p>I’m ${site.name}, a Project Manager and Software Developer based in Kabul, Afghanistan. I bring projects from idea to delivery by clarifying goals, organising priorities, coordinating execution and staying hands-on with the technology that makes the solution work.</p>
-      <p style="margin-top:1.2em">My background combines operational leadership, IT coordination and full-stack development. I’ve managed day-to-day operations at Savor and Muslimy English Academy, led the computer department at Future Scholars Academy, and designed and built digital products such as Pakat and Saraf.</p>
+      <p>I’m ${site.name}, a Technical Project Manager with hands-on software development experience. I bring projects from idea to delivery by clarifying goals, organising priorities, coordinating execution and staying close to the technology behind the solution.</p>
+      <p style="margin-top:1.2em">My experience spans business operations, digital transformation and technical education. I have managed operations at Savor and Muslimy English Academy, led the computer classes department at Future Scholars Academy, taught practical Generative AI and full-stack development at Sepedaar Foundation, and initiated independent products including Saraf and Pakat.</p>
       <p style="margin-top:1.2em">That combination helps me connect business needs with practical plans and dependable software. I value clear communication, thoughtful decisions and accountable delivery — making sure the right things get built, and built well.</p>
       <p style="margin-top:1.2em;opacity:.55">Clear direction. Practical execution. Thoughtful engineering.</p>
       <div class="cv-actions">
@@ -289,7 +292,7 @@ ${footerBig()}`;
 
   return shell({
     ns: "about", id: "about", path: "/about/", body,
-    title: "About", desc: `About ${site.name} — Project Manager and Software Developer combining project delivery, operational leadership and full-stack engineering in Kabul, Afghanistan.`,
+    title: "About", desc: `About ${site.name} — Technical Project Manager combining project delivery, operational leadership and hands-on software development.`,
     pageOverlay: cvPreviewModal,
   });
 }
@@ -338,7 +341,7 @@ export function contact() {
           ${link(site.telegram, site.telegramLabel, { external: true })}
         </ul>
         <h5>Based in</h5>
-        <p class="contact-place">Kabul, Afghanistan<br><span class="contact-time"><span class="js-time">--:-- --</span></span></p>
+        <p class="contact-place">Working across locations<br><span class="contact-time"><span class="js-time">--:-- --</span></span></p>
         <h5>Socials</h5>
         <ul class="links-wrap">${socialLinks()}</ul>
       </div>
